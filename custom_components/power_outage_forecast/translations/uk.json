@@ -1,0 +1,248 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Прогноз відключень",
+        "description": "Оберіть сенсор наявності мережі та як його трактувати.",
+        "data": {
+          "name": "Назва",
+          "source_entity_id": "Сенсор стану мережі",
+          "polarity": "Полярність",
+          "history_days": "Вікно історії",
+          "timezone": "Часовий пояс"
+        },
+        "data_description": {
+          "source_entity_id": "Бінарний сенсор, що показує наявність мережі.",
+          "history_days": "Скільки локальних календарних днів історії Recorder аналізувати (Recorder має зберігати не менше).",
+          "timezone": "Часовий пояс IANA, наприклад Europe/Kyiv. Типово — пояс Home Assistant."
+        }
+      },
+      "provider": {
+        "title": "Постачальник графіків",
+        "description": "Необов'язково. Прогноз працює і без постачальника.",
+        "data": {
+          "provider": "Постачальник графіків",
+          "provider_entry_id": "Запис постачальника",
+          "stale_after_minutes": "Дані постачальника застарілі через"
+        },
+        "data_description": {
+          "provider_entry_id": "Запис інтеграції DTEK KREM Outages; встановіть і налаштуйте її окремо.",
+          "stale_after_minutes": "Хвилин без підтверджених даних, після яких графік вважається застарілим."
+        }
+      },
+      "provider_group": {
+        "title": "Підтвердіть чергу",
+        "description": "Оберіть чергу для вашої адреси. Вона ніколи не вгадується.",
+        "data": {
+          "provider_group": "Черга"
+        }
+      },
+      "reporting": {
+        "title": "Звіт у Discord",
+        "description": "Необов'язковий щоденний звіт через Discord webhook.",
+        "data": {
+          "discord_webhook_url": "Discord webhook URL",
+          "clear_webhook": "Видалити збережений webhook",
+          "report_time": "Час щоденного звіту",
+          "language": "Мова звіту",
+          "include_address": "Показувати повну адресу у звіті"
+        },
+        "data_description": {
+          "discord_webhook_url": "Необов'язково. https://discord.com/api/webhooks/… Порожнє поле залишає збережений webhook або вимикає звіти.",
+          "include_address": "Типово вимкнено. Адреса береться з постачальника і більше ніде не показується."
+        }
+      },
+      "reconfigure": {
+        "title": "Змінити джерело",
+        "description": "Зміна сенсора, полярності, вікна чи часового поясу видаляє збережений прогноз.",
+        "data": {
+          "source_entity_id": "Сенсор стану мережі",
+          "polarity": "Полярність",
+          "history_days": "Вікно історії",
+          "timezone": "Часовий пояс"
+        },
+        "data_description": {
+          "source_entity_id": "Бінарний сенсор, що показує наявність мережі.",
+          "history_days": "Скільки локальних календарних днів історії Recorder аналізувати (Recorder має зберігати не менше).",
+          "timezone": "Часовий пояс IANA, наприклад Europe/Kyiv. Типово — пояс Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Введіть назву.",
+      "invalid_entity": "Оберіть бінарний сенсор.",
+      "invalid_polarity": "Оберіть полярність.",
+      "invalid_history_days": "Від 1 до 365 днів.",
+      "invalid_timezone": "Невідомий часовий пояс.",
+      "invalid_provider": "Невідомий постачальник.",
+      "invalid_stale_minutes": "Від 1 до 1440 хвилин.",
+      "provider_entry_required": "Оберіть запис постачальника.",
+      "provider_unavailable": "Постачальник недоступний. Перевірте, що його інтеграцію встановлено й завантажено.",
+      "provider_invalid_response": "Постачальник повернув дані в неочікуваному форматі.",
+      "provider_no_groups": "У записі постачальника немає черги.",
+      "provider_group_required": "Оберіть одну чергу.",
+      "provider_group_invalid": "Постачальник не пропонує цю чергу.",
+      "invalid_webhook": "Потрібен Discord webhook: https://discord.com/api/webhooks/<id>/<token>."
+    },
+    "abort": {
+      "already_configured": "Цей сенсор уже налаштовано.",
+      "reconfigure_successful": "Налаштування збережено."
+    }
+  },
+  "options": {
+    "step": {
+      "provider": {
+        "title": "Постачальник графіків",
+        "description": "Необов'язково. Прогноз працює і без постачальника.",
+        "data": {
+          "provider": "Постачальник графіків",
+          "provider_entry_id": "Запис постачальника",
+          "stale_after_minutes": "Дані постачальника застарілі через"
+        },
+        "data_description": {
+          "provider_entry_id": "Запис інтеграції DTEK KREM Outages; встановіть і налаштуйте її окремо.",
+          "stale_after_minutes": "Хвилин без підтверджених даних, після яких графік вважається застарілим."
+        }
+      },
+      "provider_group": {
+        "title": "Підтвердіть чергу",
+        "description": "Оберіть чергу для вашої адреси. Вона ніколи не вгадується.",
+        "data": {
+          "provider_group": "Черга"
+        }
+      },
+      "reporting": {
+        "title": "Звіт у Discord",
+        "description": "Необов'язковий щоденний звіт через Discord webhook.",
+        "data": {
+          "discord_webhook_url": "Discord webhook URL",
+          "clear_webhook": "Видалити збережений webhook",
+          "report_time": "Час щоденного звіту",
+          "language": "Мова звіту",
+          "include_address": "Показувати повну адресу у звіті"
+        },
+        "data_description": {
+          "discord_webhook_url": "Необов'язково. https://discord.com/api/webhooks/… Порожнє поле залишає збережений webhook або вимикає звіти.",
+          "include_address": "Типово вимкнено. Адреса береться з постачальника і більше ніде не показується."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Введіть назву.",
+      "invalid_entity": "Оберіть бінарний сенсор.",
+      "invalid_polarity": "Оберіть полярність.",
+      "invalid_history_days": "Від 1 до 365 днів.",
+      "invalid_timezone": "Невідомий часовий пояс.",
+      "invalid_provider": "Невідомий постачальник.",
+      "invalid_stale_minutes": "Від 1 до 1440 хвилин.",
+      "provider_entry_required": "Оберіть запис постачальника.",
+      "provider_unavailable": "Постачальник недоступний. Перевірте, що його інтеграцію встановлено й завантажено.",
+      "provider_invalid_response": "Постачальник повернув дані в неочікуваному форматі.",
+      "provider_no_groups": "У записі постачальника немає черги.",
+      "provider_group_required": "Оберіть одну чергу.",
+      "provider_group_invalid": "Постачальник не пропонує цю чергу.",
+      "invalid_webhook": "Потрібен Discord webhook: https://discord.com/api/webhooks/<id>/<token>."
+    }
+  },
+  "selector": {
+    "polarity": {
+      "options": {
+        "on_is_grid": "on = мережа є, off = відключення",
+        "on_is_outage": "on = відключення, off = мережа є (інверсія)"
+      }
+    },
+    "provider": {
+      "options": {
+        "none": "Немає",
+        "dtek_krem": "ДТЕК КРЕМ (через інтеграцію DTEK KREM Outages)"
+      }
+    },
+    "language": {
+      "options": {
+        "uk": "Українська",
+        "en": "English"
+      }
+    },
+    "mode": {
+      "options": {
+        "test": "Тест (не позначає сьогоднішній звіт надісланим)",
+        "production": "Робочий (зараховується як сьогоднішній звіт)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "Прогноз"
+      },
+      "risk": {
+        "name": "Ризик відключення зараз",
+        "state": {
+          "high": "Високий",
+          "variable": "Змінний",
+          "low": "Низький"
+        }
+      },
+      "next_start": {
+        "name": "Початок наступного відключення"
+      },
+      "next_end": {
+        "name": "Кінець наступного відключення"
+      },
+      "expected_duration": {
+        "name": "Очікувана тривалість сьогодні"
+      },
+      "provider": {
+        "name": "Графік постачальника"
+      },
+      "forecast_accuracy": {
+        "name": "Точність прогнозу"
+      }
+    },
+    "binary_sensor": {
+      "expected": {
+        "name": "Відключення очікується зараз"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Запис Power Outage Forecast не знайдено."
+    },
+    "entry_not_loaded": {
+      "message": "Запис не завантажено."
+    },
+    "invalid_mode": {
+      "message": "Режим має бути test або production."
+    },
+    "reporting_unavailable": {
+      "message": "Звіти Discord для цього запису не налаштовано."
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Оновити",
+      "description": "Перебудувати прогноз для одного запису зараз.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Запис",
+          "description": "Запис Power Outage Forecast."
+        }
+      }
+    },
+    "send_report": {
+      "name": "Надіслати звіт",
+      "description": "Надіслати звіт у Discord для одного запису.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Запис",
+          "description": "Запис Power Outage Forecast."
+        },
+        "mode": {
+          "name": "Режим",
+          "description": "Тест не змінює відмітку щоденного надсилання; робочий режим змінює."
+        }
+      }
+    }
+  }
+}

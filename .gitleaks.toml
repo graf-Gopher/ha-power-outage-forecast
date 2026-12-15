@@ -1,0 +1,10 @@
+title = "ha-power-outage-forecast"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "discord-webhook-url"
+description = "Discord webhook URL (contains the webhook token)"
+regex = '''https://(?:(?:canary|ptb)\.)?discord(?:app)?\.com/api/webhooks/[0-9]{5,25}/[A-Za-z0-9_\-]{20,}'''
+keywords = ["discord", "webhooks"]

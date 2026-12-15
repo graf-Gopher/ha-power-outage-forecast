@@ -1,0 +1,20 @@
+{
+  "entity": {
+    "sensor": {
+      "forecast": {"default": "mdi:transmission-tower"},
+      "risk": {"default": "mdi:flash-alert"},
+      "next_start": {"default": "mdi:power-plug-off"},
+      "next_end": {"default": "mdi:power-plug"},
+      "expected_duration": {"default": "mdi:timer-outline"},
+      "provider": {"default": "mdi:calendar-clock"},
+      "forecast_accuracy": {"default": "mdi:target"}
+    },
+    "binary_sensor": {
+      "expected": {"default": "mdi:power-plug-off-outline"}
+    }
+  },
+  "services": {
+    "refresh": {"service": "mdi:refresh"},
+    "send_report": {"service": "mdi:send"}
+  }
+}
