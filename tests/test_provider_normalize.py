@@ -173,6 +173,7 @@ def _with_today(schedule: Any) -> dict[str, Any]:
     "changes",
     [
         _with_today(slots()[:47]),
+        _with_today(slots() + "\n"),
         _with_today(slots() + "1"),
         _with_today("x" + slots()[1:]),
         _with_today(None),
@@ -208,3 +209,20 @@ def test_provider_next_interval_skips_ended_and_weekly() -> None:
     assert later is not None and later.start == datetime(2027, 3, 30, 5, 0, tzinfo=UTC)
     # Past every daily outage: weekly plans never count.
     assert next_provider_interval(snap, datetime(2027, 3, 30, 8, 0, tzinfo=UTC)) is None
+
+
+def test_provider_rejects_odd_types_without_crashing() -> None:
+    snap = _snapshot(
+        address_outage={"kind": ["emergency"], "start": "2026-13-45T10:00:00+02:00", "end": None},
+        last_success="2027-99-01T00:00:00+03:00",
+    )
+    assert snap.address_outage is not None
+    assert (snap.address_outage.kind, snap.address_outage.start) == ("other", None)
+    assert snap.last_success is None and snap.stale is True
+
+
+def test_provider_group_keys_must_match_fully() -> None:
+    groups = item()["groups"]
+    groups["GPV1.1\n"] = groups["GPV4.2"]
+    with pytest.raises(ProviderError):
+        _snapshot(group="GPV1.1\n", groups=groups)

@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Any
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
@@ -422,3 +423,50 @@ async def test_provider_groups_for_config_flow(hass: HomeAssistant, provider: Fa
         config_entry_id=PROVIDER_ENTRY_A, groups={"bad group!": {}}, group="GPV1.1"
     )
     assert await async_provider_groups(hass, PROVIDER_ENTRY_A) == (["GPV1.1"], None)
+
+
+async def test_provider_failure_unexpected_errors_go_stale_without_text(
+    hass: HomeAssistant,
+    *,
+    freezer: FrozenDateTimeFactory,
+    mock_fetch: AsyncMock,
+    provider: FakeProvider,
+    caplog: pytest.LogCaptureFixture,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A provider bug or an unreadable answer: last good, stale; no provider text logged."""
+    caplog.set_level(logging.DEBUG)
+    freezer.move_to(START)
+    entry = provider_entry()
+    await setup(hass, entry)
+    assert state(hass, entry, "provider").attributes["stale"] is False
+
+    provider.answers[PROVIDER_ENTRY_A] = ValueError("bad house at Example street 1")
+    await tick(hass, freezer, timedelta(minutes=5, seconds=1))
+    attrs = state(hass, entry, "provider").attributes
+    assert (attrs["stale"], attrs["error"]) == (True, "provider_error")
+
+    provider.answers[PROVIDER_ENTRY_A] = response(config_entry_id=PROVIDER_ENTRY_A)
+    monkeypatch.setattr(
+        "custom_components.power_outage_forecast.providers.dtek_krem.build_snapshot",
+        Mock(side_effect=KeyError("Example street")),
+    )
+    await tick(hass, freezer, timedelta(minutes=5, seconds=1))
+    attrs = state(hass, entry, "provider").attributes
+    assert (attrs["stale"], attrs["error"]) == (True, "provider_invalid_response")
+    assert attrs["days"][0]["source"] == "daily"
+    assert state(hass, entry, "next_start").attributes["source"] == "history"
+    assert not any(part in caplog.text for part in ADDRESS_TEXT)
+
+
+async def test_provider_groups_unexpected_errors(
+    hass: HomeAssistant, provider: FakeProvider, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    provider.answers[PROVIDER_ENTRY_A] = ValueError("Example street")
+    assert await async_provider_groups(hass, PROVIDER_ENTRY_A) == ([], "provider_unavailable")
+    provider.answers[PROVIDER_ENTRY_A] = response(config_entry_id=PROVIDER_ENTRY_A)
+    monkeypatch.setattr(
+        "custom_components.power_outage_forecast.providers.dtek_krem._group_schedules",
+        Mock(side_effect=TypeError("Example street")),
+    )
+    assert await async_provider_groups(hass, PROVIDER_ENTRY_A) == ([], "provider_invalid_response")

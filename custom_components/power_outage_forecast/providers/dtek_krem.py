@@ -59,8 +59,8 @@ CONNECTION_OFFLINE: Final = "offline"
 ADDRESS_OUTAGE_KINDS: Final = frozenset({"emergency", "stabilization", "planned", "other"})
 PUBLICATION_KEYS: Final = ("schedule", "daily", "weekly", "current_outage")
 
-_GROUP_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$")
-_SLOTS_RE = re.compile(r"^[01?]{48}$")
+_GROUP_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,31}")
+_SLOTS_RE = re.compile(r"[01?]{48}")
 
 _DAILY: Final = {
     "0": SlotStatus.SCHEDULED_OFF,
@@ -140,6 +140,8 @@ async def async_fetch_entry(hass: HomeAssistant, provider_entry_id: str) -> Mapp
             )
     except (TimeoutError, HomeAssistantError, OSError) as err:
         raise ProviderError(_call_error(err)) from err
+    except Exception as err:  # any provider failure; its text may hold the address
+        raise ProviderError("provider_error") from err
     return _pick_item(response, provider_entry_id)
 
 
@@ -153,12 +155,12 @@ def _group_schedules(item: Mapping[str, Any]) -> dict[str, tuple[Any, Any]]:
     groups = item.get("groups")
     if isinstance(groups, Mapping):
         for group, value in groups.items():
-            if isinstance(group, str) and _GROUP_RE.match(group) and isinstance(value, Mapping):
+            if isinstance(group, str) and _GROUP_RE.fullmatch(group) and isinstance(value, Mapping):
                 result[group] = (value.get("days"), value.get("weekly"))
     main = item.get("group")
     if (
         isinstance(main, str)
-        and _GROUP_RE.match(main)
+        and _GROUP_RE.fullmatch(main)
         and main not in result
         and item.get("groups_mode", GROUPS_MODE_MAIN) == GROUPS_MODE_MAIN
     ):
@@ -176,14 +178,18 @@ async def async_provider_groups(
         if err.code in ("provider_invalid_response", "provider_schema_changed"):
             return [], "provider_invalid_response"
         return [], "provider_unavailable"
-    groups = sorted(_group_schedules(item))
+    try:
+        groups = sorted(_group_schedules(item))
+    except Exception as err:  # malformed answer; never log its text
+        _LOGGER.debug("Provider groups unreadable: %s", type(err).__name__)
+        return [], "provider_invalid_response"
     if not groups:
         return [], "provider_no_groups"
     return groups, None
 
 
 def _slots(value: Any, mapping: Mapping[str, SlotStatus]) -> tuple[SlotStatus, ...]:
-    if not isinstance(value, str) or not _SLOTS_RE.match(value):
+    if not isinstance(value, str) or not _SLOTS_RE.fullmatch(value):
         raise ProviderError("provider_invalid_response")
     return tuple(mapping[char] for char in value)
 
@@ -221,7 +227,10 @@ def _parse_weekly(raw: Any) -> dict[int, tuple[SlotStatus, ...]]:
 def _parse_time(value: Any) -> datetime | None:
     if not isinstance(value, str):
         return None
-    parsed = dt_util.parse_datetime(value)
+    try:
+        parsed = dt_util.parse_datetime(value)
+    except ValueError, OverflowError:
+        return None
     if parsed is None or parsed.tzinfo is None:
         return None
     return dt_util.as_utc(parsed)
@@ -241,7 +250,7 @@ def _address_outage(raw: Any) -> AddressOutage | None:
         return None
     kind = raw.get("kind")
     return AddressOutage(
-        kind=kind if kind in ADDRESS_OUTAGE_KINDS else "other",
+        kind=kind if isinstance(kind, str) and kind in ADDRESS_OUTAGE_KINDS else "other",
         start=_parse_time(raw.get("start")),
         end=_parse_time(raw.get("end")),
     )
@@ -380,6 +389,11 @@ class DtekKremProvider:
         except ProviderError as err:
             _LOGGER.debug("Provider refresh failed for %s: %s", self._entry.entry_id, err.code)
             snapshot = self._failed(err.code)
+        except Exception as err:  # malformed answer; never log its text
+            _LOGGER.debug(
+                "Provider data unreadable for %s: %s", self._entry.entry_id, type(err).__name__
+            )
+            snapshot = self._failed("provider_invalid_response")
         else:
             self._last_good = snapshot
         self._runtime.async_set_provider_snapshot(snapshot)
