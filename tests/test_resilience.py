@@ -149,14 +149,15 @@ async def test_quarter_hour_zone_refreshes_on_its_local_half_hour(
 
 
 def _count_state_rows(hass: HomeAssistant, entity_ids: set[str], start: datetime) -> int:
-    """Rows the Recorder actually wrote to its states table since ``start``."""
-    total = 0
-    for entity_id in entity_ids:
-        rows = history.state_changes_during_period(
-            hass, start, entity_id=entity_id, include_start_time_state=False
-        )
-        total += len(rows.get(entity_id, []))
-    return total
+    """All rows the Recorder wrote to ``states`` since ``start``, attribute-only updates included."""
+    rows = history.get_significant_states(
+        hass,
+        start,
+        entity_ids=list(entity_ids),
+        include_start_time_state=False,
+        significant_changes_only=False,
+    )
+    return sum(len(states) for states in rows.values())
 
 
 async def test_recorder_write_amplification(
@@ -194,5 +195,6 @@ async def test_recorder_write_amplification(
         f"max_attr_bytes={max(sizes)} entities={len(ours)}"
     )
     assert refreshes == 48
-    assert 0 < rows <= refreshes * len(ours)
+    assert rows == len(writes)  # every state event became one row, nothing more
+    assert rows <= refreshes * len(ours)
     assert max(sizes) < 2048  # no matrix in recorded attributes
