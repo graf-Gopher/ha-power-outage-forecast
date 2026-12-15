@@ -18,3 +18,8 @@ All notable changes are documented here. The format follows
 - CI: Jenkins as the required check (gitleaks, pre-commit with ruff and mypy, pytest
   with coverage, semgrep, trivy, osv-scanner, SonarQube quality gate); GitHub Actions
   runs HACS validation and hassfest. Renovate replaces Dependabot.
+- DTEK KREM provider adapter: dated daily and weekly schedules for a confirmed
+  group from `dtek_krem_outages.get_schedule`, 5-minute and event-driven
+  refresh, last-good stale fallback, address notices without address fields,
+  comparison with historical High/Low, and next interval from the current daily
+  schedule before history. See `docs/provider.md`.
