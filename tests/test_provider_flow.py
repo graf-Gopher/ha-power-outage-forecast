@@ -9,7 +9,7 @@ import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant import config_entries
 from homeassistant.core import HomeAssistant
-from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.data_entry_flow import FlowResultType, InvalidData
 
 from custom_components.power_outage_forecast.const import (
     CONF_HISTORY_DAYS,
@@ -79,10 +79,9 @@ async def test_provider_flow_selects_entry_and_group_then_shows_schedule(
     # The flow offers only the provider's groups; nothing is preselected.
     result = await hass.config_entries.flow.async_configure(flow_id, {})
     assert result["errors"] == {"base": "provider_group_required"}
-    flow = hass.config_entries.flow._progress[flow_id]
-    assert flow._validate_group({CONF_PROVIDER_GROUP: "GPV9.9"}) == {  # type: ignore[attr-defined]
-        "base": "provider_group_invalid"
-    }
+    # A group the provider did not report is rejected by the flow itself.
+    with pytest.raises(InvalidData):
+        await hass.config_entries.flow.async_configure(flow_id, {CONF_PROVIDER_GROUP: "GPV9.9"})
     result = await hass.config_entries.flow.async_configure(
         flow_id, {CONF_PROVIDER_GROUP: "GPV4.2"}
     )

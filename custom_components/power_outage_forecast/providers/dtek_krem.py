@@ -229,11 +229,11 @@ def _parse_time(value: Any) -> datetime | None:
         return None
     try:
         parsed = dt_util.parse_datetime(value)
+        if parsed is None or parsed.tzinfo is None:
+            return None
+        return dt_util.as_utc(parsed)
     except ValueError, OverflowError:
         return None
-    if parsed is None or parsed.tzinfo is None:
-        return None
-    return dt_util.as_utc(parsed)
 
 
 def _publication(raw: Any) -> dict[str, bool | None]:

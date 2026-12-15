@@ -214,7 +214,7 @@ def test_provider_next_interval_skips_ended_and_weekly() -> None:
 def test_provider_rejects_odd_types_without_crashing() -> None:
     snap = _snapshot(
         address_outage={"kind": ["emergency"], "start": "2026-13-45T10:00:00+02:00", "end": None},
-        last_success="2027-99-01T00:00:00+03:00",
+        last_success="0001-01-01T00:00:00+02:00",  # overflows when converted to UTC
     )
     assert snap.address_outage is not None
     assert (snap.address_outage.kind, snap.address_outage.start) == ("other", None)
