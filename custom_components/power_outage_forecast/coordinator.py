@@ -144,8 +144,16 @@ class ForecastCoordinator(DataUpdateCoordinator[ForecastState]):
             if WARNING_NO_HISTORY in matrix.coverage.warnings
             else ForecastStatus.OK
         )
-        await self.store.async_save_forecast(self.settings, matrix, now)
-        return ForecastState(matrix=matrix, status=status, last_success=now)
+        last_error: str | None = None
+        try:
+            await self.store.async_save_forecast(self.settings, matrix, now)
+        except Exception as err:
+            # The new forecast is valid; only persistence failed. Keep it and say so.
+            last_error = f"storage_{type(err).__name__}"
+            _LOGGER.warning(
+                "Could not store forecast for %s: %s", self.config_entry.title, last_error
+            )
+        return ForecastState(matrix=matrix, status=status, last_success=now, last_error=last_error)
 
     def effective_status(self, now: datetime | None = None) -> ForecastStatus | None:
         """Status including age-based staleness."""
@@ -176,8 +184,11 @@ class ForecastCoordinator(DataUpdateCoordinator[ForecastState]):
         ]
         return unsubs
 
-    async def _async_scheduled_refresh(self, _now: datetime) -> None:
-        await self.async_refresh()
+    async def _async_scheduled_refresh(self, now: datetime) -> None:
+        """Refresh at each local half-hour of the entry's time zone."""
+        tz = dt_util.get_time_zone(self.settings[CONF_TIMEZONE])
+        if tz is not None and now.astimezone(tz).minute % 30 == 0:
+            await self.async_refresh()
 
     @callback
     def _async_source_changed(self, event: Event[EventStateChangedData]) -> None:

@@ -48,7 +48,7 @@
           "include_address": "Include full address in reports"
         },
         "data_description": {
-          "discord_webhook_url": "Optional. https://discord.com/api/webhooks/… Leave empty to keep the stored webhook or to disable reports.",
+          "discord_webhook_url": "Optional. Copy it from the Discord channel settings (Integrations → Webhooks). Leave empty to keep the stored webhook or to disable reports.",
           "include_address": "Off by default. The address comes from the provider and is never shown otherwise."
         }
       },
@@ -82,7 +82,7 @@
       "provider_no_groups": "The provider entry has no outage group.",
       "provider_group_required": "Select one outage group.",
       "provider_group_invalid": "This group is not offered by the provider.",
-      "invalid_webhook": "Use a Discord webhook URL: https://discord.com/api/webhooks/<id>/<token>."
+      "invalid_webhook": "Use a Discord webhook URL on discord.com (from the channel's Integrations → Webhooks)."
     },
     "abort": {
       "already_configured": "This sensor is already configured.",
@@ -122,7 +122,7 @@
           "include_address": "Include full address in reports"
         },
         "data_description": {
-          "discord_webhook_url": "Optional. https://discord.com/api/webhooks/… Leave empty to keep the stored webhook or to disable reports.",
+          "discord_webhook_url": "Optional. Copy it from the Discord channel settings (Integrations → Webhooks). Leave empty to keep the stored webhook or to disable reports.",
           "include_address": "Off by default. The address comes from the provider and is never shown otherwise."
         }
       }
@@ -141,7 +141,7 @@
       "provider_no_groups": "The provider entry has no outage group.",
       "provider_group_required": "Select one outage group.",
       "provider_group_invalid": "This group is not offered by the provider.",
-      "invalid_webhook": "Use a Discord webhook URL: https://discord.com/api/webhooks/<id>/<token>."
+      "invalid_webhook": "Use a Discord webhook URL on discord.com (from the channel's Integrations → Webhooks)."
     }
   },
   "selector": {

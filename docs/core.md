@@ -119,12 +119,16 @@ half-hour that happens twice is one observation of 60 real minutes; its
 thresholds scale with the real duration (54 known, 30 off). Time zones with
 quarter-hour offsets work because slots are counted from local midnight.
 
+Next start/end use real instants: a High range across a skipped hour starts at the
+first real moment, and one across a repeated hour covers both occurrences.
+
 Adjacent slots of one class are merged into ranges inside one day; a range ends
 at 24:00 and never crosses midnight. The weekday pattern is also projected onto
 the next 7 calendar dates.
 
-The forecast is rebuilt at start-up, every 30 minutes (at :00:05 and :30:05) and
-30 seconds after the grid comes back and stays back.
+The forecast is rebuilt at start-up, at every local half-hour of the entry's time
+zone (5 seconds after :00 and :30) and 30 seconds after the grid comes back and
+stays back.
 
 ## Uncertainty
 
@@ -138,6 +142,10 @@ Unknown slots are not safe slots. Every value carries its sample size (`samples`
 - The Recorder failing does not stop setup. The last good forecast (kept in
   `.storage/power_outage_forecast.<entry_id>`) is shown with `status: stale` and
   `last_error`.
+- If storing the forecast fails, the new forecast is still shown and
+  `last_error` starts with `storage_`.
+- Provider error text is never shown; only short error codes, otherwise
+  `provider_error`.
 - A forecast older than 75 minutes without a successful refresh is shown as stale.
 - No internet is needed for the forecast.
 

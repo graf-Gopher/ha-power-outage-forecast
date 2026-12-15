@@ -15,6 +15,7 @@ from .coordinator import PowerOutageConfigEntry
 from .entity import PowerOutageEntity
 from .forecast import current_category, day_minutes, next_high_interval, project_week
 from .models import Category, ForecastMatrix, NextInterval, slot_time
+from .providers.base import safe_error
 
 RISK_OPTIONS = [Category.HIGH.value, Category.VARIABLE.value, Category.LOW.value]
 
@@ -252,7 +253,7 @@ class ProviderSensor(PowerOutageEntity, SensorEntity):
             "last_success": snapshot.last_success.isoformat() if snapshot.last_success else None,
             "publication": snapshot.publication,
             "external_operator": snapshot.external_operator,
-            "error": snapshot.error,
+            "error": safe_error(snapshot.error),
         }
 
 

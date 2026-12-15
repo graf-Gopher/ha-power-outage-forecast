@@ -9,6 +9,7 @@ from homeassistant.core import HomeAssistant
 
 from .const import REDACT_KEYS
 from .coordinator import PowerOutageConfigEntry
+from .providers.base import safe_error
 
 
 async def async_get_config_entry_diagnostics(
@@ -35,7 +36,7 @@ async def async_get_config_entry_diagnostics(
             "origin": origin,
             "stale": snapshot.stale,
             "days": len(snapshot.days),
-            "error": snapshot.error,
+            "error": safe_error(snapshot.error),
         }
     return {
         "settings": async_redact_data(runtime.settings, REDACT_KEYS),

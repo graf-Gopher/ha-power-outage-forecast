@@ -6,10 +6,24 @@ A provider never mutates the historical forecast matrix: it only supplies a
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
+
+_SAFE_ERROR = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
+
+
+def safe_error(code: str | None) -> str | None:
+    """Return ``code`` only when it is a short machine code.
+
+    Provider error text could contain an address or a URL; anything that is not a
+    plain lower-case code is replaced by ``provider_error`` before it is shown.
+    """
+    if code is None:
+        return None
+    return code if _SAFE_ERROR.match(code) else "provider_error"
 
 
 class SlotStatus(StrEnum):

@@ -44,7 +44,8 @@ DEFAULT_REPORT_TIME: Final = "07:05:00"
 DEFAULT_LANGUAGE: Final = LANGUAGE_UK
 
 RESTORE_STABLE_SECONDS: Final = 30
-REFRESH_MINUTES: Final = (0, 30)
+# Checked every quarter hour so zones with +HH:15/+HH:45 offsets refresh on their local half-hour.
+REFRESH_MINUTES: Final = (0, 15, 30, 45)
 REFRESH_SECOND: Final = 5
 
 STORAGE_VERSION: Final = 1

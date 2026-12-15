@@ -48,7 +48,7 @@
           "include_address": "Показувати повну адресу у звіті"
         },
         "data_description": {
-          "discord_webhook_url": "Необов'язково. https://discord.com/api/webhooks/… Порожнє поле залишає збережений webhook або вимикає звіти.",
+          "discord_webhook_url": "Необов'язково. Скопіюйте з налаштувань каналу Discord (Інтеграції → Вебхуки). Порожнє поле залишає збережений webhook або вимикає звіти.",
           "include_address": "Типово вимкнено. Адреса береться з постачальника і більше ніде не показується."
         }
       },
@@ -82,7 +82,7 @@
       "provider_no_groups": "У записі постачальника немає черги.",
       "provider_group_required": "Оберіть одну чергу.",
       "provider_group_invalid": "Постачальник не пропонує цю чергу.",
-      "invalid_webhook": "Потрібен Discord webhook: https://discord.com/api/webhooks/<id>/<token>."
+      "invalid_webhook": "Потрібен Discord webhook на discord.com (налаштування каналу → Інтеграції → Вебхуки)."
     },
     "abort": {
       "already_configured": "Цей сенсор уже налаштовано.",
@@ -122,7 +122,7 @@
           "include_address": "Показувати повну адресу у звіті"
         },
         "data_description": {
-          "discord_webhook_url": "Необов'язково. https://discord.com/api/webhooks/… Порожнє поле залишає збережений webhook або вимикає звіти.",
+          "discord_webhook_url": "Необов'язково. Скопіюйте з налаштувань каналу Discord (Інтеграції → Вебхуки). Порожнє поле залишає збережений webhook або вимикає звіти.",
           "include_address": "Типово вимкнено. Адреса береться з постачальника і більше ніде не показується."
         }
       }
@@ -141,7 +141,7 @@
       "provider_no_groups": "У записі постачальника немає черги.",
       "provider_group_required": "Оберіть одну чергу.",
       "provider_group_invalid": "Постачальник не пропонує цю чергу.",
-      "invalid_webhook": "Потрібен Discord webhook: https://discord.com/api/webhooks/<id>/<token>."
+      "invalid_webhook": "Потрібен Discord webhook на discord.com (налаштування каналу → Інтеграції → Вебхуки)."
     }
   },
   "selector": {

@@ -10,4 +10,4 @@
 - Recorder fixtures: request `recorder_mock` before `hass`; do not add an autouse fixture that depends on `hass`.
 - With `freezer`, HTTP auth tokens expire: call diagnostics functions directly instead of through `hass_client`.
 - gitleaks default allowlist ignores low-entropy fake tokens (`AbCdEf…`): use a random-looking token when testing the webhook rule.
-- `tests/fixtures/synthetic_grid_history.csv` is derived from private data (entity renamed, +364 days); never commit the original CSV.
+- `tests/fixtures/synthetic_grid_history.csv` is derived from private data (entity renamed, time-shifted, rounded to seconds); never commit the original CSV.

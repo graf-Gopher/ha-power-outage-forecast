@@ -2,17 +2,24 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+import json
+from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock, patch
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
-from homeassistant.core import HomeAssistant
+from homeassistant.const import (
+    EVENT_STATE_CHANGED,
+    STATE_OFF,
+    STATE_ON,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
+)
+from homeassistant.core import Event, EventStateChangedData, HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
-from pytest_homeassistant.common import async_fire_time_changed
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.power_outage_forecast.const import (
     CONF_HISTORY_DAYS,
@@ -26,6 +33,7 @@ from custom_components.power_outage_forecast.diagnostics import (
     async_get_config_entry_diagnostics,
 )
 from custom_components.power_outage_forecast.models import ForecastStatus
+from custom_components.power_outage_forecast.providers.base import ProviderSnapshot
 
 from .conftest import FETCH, KYIV, NOW, make_entry, weekly_high_transitions
 
@@ -374,3 +382,118 @@ async def test_diagnostics_redact_webhook(
 
 def test_now_constant_is_monday() -> None:
     assert NOW.astimezone(KYIV).weekday() == 0
+
+
+async def test_storage_failure_keeps_new_forecast_available(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, mock_fetch: AsyncMock
+) -> None:
+    freezer.move_to(datetime(2027, 3, 29, 10, 15, tzinfo=KYIV))
+    with patch(
+        "custom_components.power_outage_forecast.storage.Store.async_save",
+        AsyncMock(side_effect=OSError("disk full")),
+    ):
+        entry = make_entry()
+        await _setup(hass, entry)
+        forecast = hass.states.get(_entity(hass, entry.entry_id, "forecast"))
+        assert forecast is not None
+        assert forecast.attributes["status"] == "ok"
+        assert forecast.attributes["last_error"] == "storage_OSError"
+        assert hass.states.get(_entity(hass, entry.entry_id, "risk")).state == "high"  # type: ignore[union-attr]
+
+
+async def test_provider_error_text_is_never_exposed(
+    hass: HomeAssistant, mock_fetch: AsyncMock
+) -> None:
+    entry = make_entry()
+    await _setup(hass, entry)
+    leaky = "failed for Street 1 at https://discord.com/api/webhooks/1/tok"
+    entry.runtime_data.async_set_provider_snapshot(
+        ProviderSnapshot(
+            provider="dtek_krem",
+            entry_id="abc",
+            group="GPV1.1",
+            origin=None,
+            days=(),
+            error=leaky,
+        )
+    )
+    await hass.async_block_till_done()
+    state = hass.states.get(_entity(hass, entry.entry_id, "provider"))
+    assert state is not None and state.state == "GPV1.1"
+    assert state.attributes["error"] == "provider_error"
+    diag = await async_get_config_entry_diagnostics(hass, entry)
+    assert "Street" not in repr(diag) and "webhooks" not in repr(diag)
+    assert diag["provider"]["error"] == "provider_error"
+
+    entry.runtime_data.async_set_provider_snapshot(
+        ProviderSnapshot(
+            provider="dtek_krem",
+            entry_id="abc",
+            group="GPV1.1",
+            origin=None,
+            days=(),
+            error="provider_unavailable",
+        ).mark_stale()
+    )
+    await hass.async_block_till_done()
+    state = hass.states.get(_entity(hass, entry.entry_id, "provider"))
+    assert state.attributes["error"] == "provider_unavailable"  # type: ignore[union-attr]
+    assert state.attributes["stale"] is True  # type: ignore[union-attr]
+
+
+async def test_quarter_hour_zone_refreshes_on_its_local_half_hour(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, mock_fetch: AsyncMock
+) -> None:
+    freezer.move_to(datetime(2027, 1, 4, 4, 5, tzinfo=UTC))
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Kathmandu",
+        data={**make_entry().data, CONF_TIMEZONE: "Asia/Kathmandu"},
+        options={"provider": "none"},
+    )
+    await _setup(hass, entry)
+    mock_fetch.reset_mock()
+    freezer.move_to(datetime(2027, 1, 4, 4, 15, 5, tzinfo=UTC))  # 10:00 Kathmandu
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert mock_fetch.await_count == 1
+    freezer.move_to(datetime(2027, 1, 4, 4, 30, 5, tzinfo=UTC))  # 10:15 Kathmandu
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert mock_fetch.await_count == 1
+
+
+async def test_recorder_write_amplification(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, mock_fetch: AsyncMock
+) -> None:
+    """Count state writes over 24 hours of scheduled refreshes; attributes stay small."""
+    freezer.move_to(datetime(2027, 3, 29, 0, 1, tzinfo=KYIV))
+    entry = make_entry()
+    await _setup(hass, entry)
+    ours = {
+        e.entity_id for e in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
+    }
+    writes: list[str] = []
+    sizes: list[int] = []
+
+    def _count(event: Event[EventStateChangedData]) -> None:
+        if event.data["entity_id"] in ours and event.data["new_state"] is not None:
+            writes.append(event.data["entity_id"])
+            sizes.append(len(json.dumps(dict(event.data["new_state"].attributes), default=str)))
+
+    unsub = hass.bus.async_listen(EVENT_STATE_CHANGED, _count)
+    moment = datetime(2027, 3, 29, 0, 15, 5, tzinfo=KYIV)
+    for _ in range(96):  # every quarter hour for 24 h
+        freezer.move_to(moment)
+        async_fire_time_changed(hass)
+        await hass.async_block_till_done()
+        moment += timedelta(minutes=15)
+    unsub()
+    refreshes = mock_fetch.await_count - 1
+    print(
+        f"recorder: refreshes={refreshes} state_writes={len(writes)} "
+        f"max_attr_bytes={max(sizes)} entities={len(ours)}"
+    )
+    assert refreshes == 48
+    assert len(writes) <= refreshes * len(ours)
+    assert max(sizes) < 2048  # no matrix in recorded attributes

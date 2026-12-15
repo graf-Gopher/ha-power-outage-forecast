@@ -52,10 +52,15 @@ WARNING_SHORT_HISTORY = "history_shorter_than_window"
 WARNING_UNALIGNED_TZ = "timezone_offset_not_half_hour"
 
 
-def floor_to_slot(moment: datetime) -> datetime:
-    """Floor an aware datetime to the previous half-hour in UTC."""
-    utc = moment.astimezone(UTC)
-    return utc.replace(minute=(utc.minute // 30) * 30, second=0, microsecond=0)
+def floor_to_slot(moment: datetime, tz: ZoneInfo) -> datetime:
+    """Floor to the start of the current local half-hour, returned in UTC.
+
+    Flooring in local time keeps quarter-hour offset zones (for example +05:45)
+    aligned with their local slots.
+    """
+    local = moment.astimezone(tz)
+    floored = local.replace(minute=(local.minute // 30) * 30, second=0, microsecond=0)
+    return floored.astimezone(UTC)
 
 
 def window_start(now: datetime, tz: ZoneInfo, days: int) -> datetime:
@@ -171,7 +176,7 @@ def build_matrix(
         raise ValueError("window_days must be >= 1")
     tz = ZoneInfo(tz_name)
     start = window_start(now, tz, window_days)
-    cutoff = floor_to_slot(now)
+    cutoff = floor_to_slot(now, tz)
     today = now.astimezone(tz).date()
     times, states = _normalise(transitions, start, cutoff)
 
@@ -292,12 +297,28 @@ def project_week(matrix: ForecastMatrix, now: datetime, days: int = 7) -> tuple[
     return tuple(result)
 
 
-def slot_bounds(day: date, start: int, end: int, tz: ZoneInfo) -> tuple[datetime, datetime]:
-    """Aware local datetimes for slot indexes [start, end) on ``day``."""
-    midnight = datetime.combine(day, time(0))
-    lo = (midnight + timedelta(minutes=30 * start)).replace(tzinfo=tz)
-    hi = (midnight + timedelta(minutes=30 * end)).replace(tzinfo=tz)
-    return lo, hi
+def slot_bounds(day: date, start: int, end: int, tz: ZoneInfo) -> tuple[datetime, datetime] | None:
+    """Real UTC instants covering slot indexes [start, end) on ``day``.
+
+    Walks the day's real half-hours, so a slot skipped by DST is left out and a
+    repeated slot is covered by both occurrences. None when no real instant maps
+    to the range (only skipped slots).
+    """
+    chunk = datetime.combine(day, time(0), tzinfo=tz).astimezone(UTC)
+    day_end = datetime.combine(day + timedelta(days=1), time(0), tzinfo=tz).astimezone(UTC)
+    first: datetime | None = None
+    last: datetime | None = None
+    while chunk < day_end:
+        local = chunk.astimezone(tz)
+        index = local.hour * 2 + local.minute // 30
+        if local.date() == day and start <= index < end:
+            first = first or chunk
+            last = chunk
+        chunk += CHUNK
+    if first is None or last is None:
+        return None
+    # UTC instants: an ambiguous local time would compare unequal across zones (PEP 495).
+    return first, last + CHUNK
 
 
 def current_category(matrix: ForecastMatrix, now: datetime) -> Category:
@@ -314,9 +335,11 @@ def next_high_interval(matrix: ForecastMatrix, now: datetime) -> NextInterval | 
         for rng in day.ranges:
             if rng.category is not Category.HIGH:
                 continue
-            lo, hi = slot_bounds(day.date, rng.start, rng.end, tz)
-            if hi > now:
-                return NextInterval(start=lo, end=hi, source="history", confidence="high")
+            bounds = slot_bounds(day.date, rng.start, rng.end, tz)
+            if bounds is not None and bounds[1] > now:
+                return NextInterval(
+                    start=bounds[0], end=bounds[1], source="history", confidence="high"
+                )
     return None
 
 

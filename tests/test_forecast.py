@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -17,6 +17,7 @@ from custom_components.power_outage_forecast.forecast import (
     merge_ranges,
     next_high_interval,
     project_week,
+    slot_bounds,
 )
 from custom_components.power_outage_forecast.models import (
     Category,
@@ -273,3 +274,53 @@ def test_quarter_hour_offset_timezone_aligns_to_local_slots() -> None:
     # Chunks start at local midnight, so a constant +05:45 offset still maps to whole slots.
     assert "timezone_offset_not_half_hour" not in result.coverage.warnings
     assert result.cell(5, 0).samples == 1  # Saturday 2027-01-02 00:00 local
+
+
+def _matrix_with_high(cells: dict[int, list[int]]) -> ForecastMatrix:
+    """Empty Kyiv matrix with High at the given weekday -> slot indexes."""
+    data = matrix([], local(2027, 3, 1, 12, 0), days=1).as_dict()
+    for weekday, indexes in cells.items():
+        for index in indexes:
+            data["slots"][weekday][index].update(
+                category="high", samples=3, outage_samples=3, frequency_pct=100.0
+            )
+    return ForecastMatrix.from_dict(data)
+
+
+def test_quarter_hour_zone_uses_completed_local_slot() -> None:
+    # Kathmandu 10:31 local = 04:46 UTC. The 10:00-10:30 local slot is complete;
+    # flooring in UTC (04:30 = 10:15 local) would drop it.
+    now = datetime(2027, 1, 2, 4, 46, tzinfo=UTC)
+    result = build_matrix(
+        [Transition(datetime(2027, 1, 1, tzinfo=UTC), O)],
+        now=now,
+        tz_name="Asia/Kathmandu",
+        window_days=1,
+        source_entity_id="x.y",
+    )
+    assert result.cell(5, 20).samples == 1
+    assert result.cell(5, 21).samples == 0
+    assert result.history_end == datetime(2027, 1, 2, 4, 45, tzinfo=UTC)
+
+
+def test_next_interval_spring_forward_starts_at_first_real_instant() -> None:
+    # Sunday 2027-03-28: local 03:00-04:00 does not exist. High 03:00-04:30.
+    result = _matrix_with_high({6: [6, 7, 8]})
+    interval = next_high_interval(result, local(2027, 3, 28, 0, 0))
+    assert interval is not None
+    assert interval.start == datetime(2027, 3, 28, 1, 0, tzinfo=UTC)  # 04:00 EEST
+    assert interval.end == datetime(2027, 3, 28, 1, 30, tzinfo=UTC)
+    assert interval.end > interval.start
+
+
+def test_next_interval_fall_back_covers_both_occurrences() -> None:
+    # Sunday 2027-10-31: local 03:00-04:00 happens twice (00:00-02:00 UTC).
+    result = _matrix_with_high({6: [6, 7]})
+    interval = next_high_interval(result, local(2027, 10, 31, 0, 0))
+    assert interval is not None
+    assert interval.start == datetime(2027, 10, 31, 0, 0, tzinfo=UTC)
+    assert interval.end == datetime(2027, 10, 31, 2, 0, tzinfo=UTC)
+
+
+def test_slot_bounds_none_for_only_skipped_slots() -> None:
+    assert slot_bounds(date(2027, 3, 28), 6, 8, KYIV) is None
