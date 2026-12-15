@@ -17,7 +17,7 @@ from custom_components.power_outage_forecast.forecast import (
     merge_ranges,
     next_high_interval,
     project_week,
-    slot_bounds,
+    slot_intervals,
 )
 from custom_components.power_outage_forecast.models import (
     Category,
@@ -322,5 +322,24 @@ def test_next_interval_fall_back_covers_both_occurrences() -> None:
     assert interval.end == datetime(2027, 10, 31, 2, 0, tzinfo=UTC)
 
 
-def test_slot_bounds_none_for_only_skipped_slots() -> None:
-    assert slot_bounds(date(2027, 3, 28), 6, 8, KYIV) is None
+def test_slot_intervals_empty_for_only_skipped_slots() -> None:
+    assert slot_intervals(date(2027, 3, 28), 6, 8, KYIV) == []
+
+
+def test_fall_back_partial_repeated_hour_gives_separate_intervals() -> None:
+    # High only 03:00-03:30 on 2027-10-31: two real occurrences with the
+    # non-High 03:30-04:00 (first occurrence) between them.
+    assert slot_intervals(date(2027, 10, 31), 6, 7, KYIV) == [
+        (datetime(2027, 10, 31, 0, 0, tzinfo=UTC), datetime(2027, 10, 31, 0, 30, tzinfo=UTC)),
+        (datetime(2027, 10, 31, 1, 0, tzinfo=UTC), datetime(2027, 10, 31, 1, 30, tzinfo=UTC)),
+    ]
+    result = _matrix_with_high({6: [6]})
+    first = next_high_interval(result, local(2027, 10, 31, 0, 0))
+    assert first is not None
+    assert (first.start, first.end) == (
+        datetime(2027, 10, 31, 0, 0, tzinfo=UTC),
+        datetime(2027, 10, 31, 0, 30, tzinfo=UTC),
+    )
+    second = next_high_interval(result, datetime(2027, 10, 31, 0, 45, tzinfo=UTC))
+    assert second is not None
+    assert second.start == datetime(2027, 10, 31, 1, 0, tzinfo=UTC)

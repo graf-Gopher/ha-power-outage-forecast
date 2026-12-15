@@ -297,28 +297,30 @@ def project_week(matrix: ForecastMatrix, now: datetime, days: int = 7) -> tuple[
     return tuple(result)
 
 
-def slot_bounds(day: date, start: int, end: int, tz: ZoneInfo) -> tuple[datetime, datetime] | None:
-    """Real UTC instants covering slot indexes [start, end) on ``day``.
+def slot_intervals(
+    day: date, start: int, end: int, tz: ZoneInfo
+) -> list[tuple[datetime, datetime]]:
+    """Real UTC intervals covering slot indexes [start, end) on ``day``, in order.
 
-    Walks the day's real half-hours, so a slot skipped by DST is left out and a
-    repeated slot is covered by both occurrences. None when no real instant maps
-    to the range (only skipped slots).
+    Walks the day's real half-hours: a slot skipped by DST is left out, and a
+    repeated slot appears in each occurrence. When the range covers only part of
+    a repeated hour, the occurrences come back as separate intervals so time that
+    is not in the range is never included. UTC is used because an ambiguous local
+    time compares unequal across zones (PEP 495).
     """
     chunk = datetime.combine(day, time(0), tzinfo=tz).astimezone(UTC)
     day_end = datetime.combine(day + timedelta(days=1), time(0), tzinfo=tz).astimezone(UTC)
-    first: datetime | None = None
-    last: datetime | None = None
+    intervals: list[tuple[datetime, datetime]] = []
     while chunk < day_end:
         local = chunk.astimezone(tz)
         index = local.hour * 2 + local.minute // 30
         if local.date() == day and start <= index < end:
-            first = first or chunk
-            last = chunk
+            if intervals and intervals[-1][1] == chunk:
+                intervals[-1] = (intervals[-1][0], chunk + CHUNK)
+            else:
+                intervals.append((chunk, chunk + CHUNK))
         chunk += CHUNK
-    if first is None or last is None:
-        return None
-    # UTC instants: an ambiguous local time would compare unequal across zones (PEP 495).
-    return first, last + CHUNK
+    return intervals
 
 
 def current_category(matrix: ForecastMatrix, now: datetime) -> Category:
@@ -335,11 +337,9 @@ def next_high_interval(matrix: ForecastMatrix, now: datetime) -> NextInterval | 
         for rng in day.ranges:
             if rng.category is not Category.HIGH:
                 continue
-            bounds = slot_bounds(day.date, rng.start, rng.end, tz)
-            if bounds is not None and bounds[1] > now:
-                return NextInterval(
-                    start=bounds[0], end=bounds[1], source="history", confidence="high"
-                )
+            for lo, hi in slot_intervals(day.date, rng.start, rng.end, tz):
+                if hi > now:
+                    return NextInterval(start=lo, end=hi, source="history", confidence="high")
     return None
 
 

@@ -6,24 +6,41 @@ A provider never mutates the historical forecast matrix: it only supplies a
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from enum import StrEnum
 from typing import Any
 
-_SAFE_ERROR = re.compile(r"^[a-z][a-z0-9_]{0,63}$")
+# The only provider error codes that may be shown in entities and diagnostics.
+PROVIDER_ERROR_CODES: frozenset[str] = frozenset(
+    {
+        "provider_error",
+        "provider_unavailable",
+        "provider_not_installed",
+        "provider_entry_not_loaded",
+        "provider_entry_not_found",
+        "provider_invalid_response",
+        "provider_schema_changed",
+        "provider_no_groups",
+        "provider_group_missing",
+        "provider_multiple_groups",
+        "provider_schedule_hidden",
+        "provider_rate_limited",
+        "provider_timeout",
+        "provider_offline",
+    }
+)
 
 
 def safe_error(code: str | None) -> str | None:
-    """Return ``code`` only when it is a short machine code.
+    """Return ``code`` only when it is a known provider error code.
 
-    Provider error text could contain an address or a URL; anything that is not a
-    plain lower-case code is replaced by ``provider_error`` before it is shown.
+    Free text could contain an address or a URL, so any other value is shown as
+    ``provider_error``.
     """
     if code is None:
         return None
-    return code if _SAFE_ERROR.match(code) else "provider_error"
+    return code if code in PROVIDER_ERROR_CODES else "provider_error"
 
 
 class SlotStatus(StrEnum):

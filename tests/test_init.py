@@ -8,6 +8,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from freezegun.api import FrozenDateTimeFactory
+from homeassistant.components.recorder import get_instance, history
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import (
     EVENT_STATE_CHANGED,
@@ -19,7 +20,9 @@ from homeassistant.const import (
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import entity_registry as er
+from homeassistant.util import dt as dt_util
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
+from pytest_homeassistant.components.recorder.common import async_wait_recording_done
 
 from custom_components.power_outage_forecast.const import (
     CONF_HISTORY_DAYS,
@@ -421,6 +424,29 @@ async def test_provider_error_text_is_never_exposed(
     state = hass.states.get(_entity(hass, entry.entry_id, "provider"))
     assert state is not None and state.state == "GPV1.1"
     assert state.attributes["error"] == "provider_error"
+    entry.runtime_data.async_set_provider_snapshot(
+        ProviderSnapshot(
+            provider="dtek_krem",
+            entry_id="abc",
+            group="GPV1.1",
+            origin=None,
+            days=(),
+            error="street_123_house_4",
+        )
+    )
+    await hass.async_block_till_done()
+    state = hass.states.get(_entity(hass, entry.entry_id, "provider"))
+    assert state.attributes["error"] == "provider_error"  # type: ignore[union-attr]
+    entry.runtime_data.async_set_provider_snapshot(
+        ProviderSnapshot(
+            provider="dtek_krem",
+            entry_id="abc",
+            group="GPV1.1",
+            origin=None,
+            days=(),
+            error=leaky,
+        )
+    )
     diag = await async_get_config_entry_diagnostics(hass, entry)
     assert "Street" not in repr(diag) and "webhooks" not in repr(diag)
     assert diag["provider"]["error"] == "provider_error"
@@ -463,6 +489,17 @@ async def test_quarter_hour_zone_refreshes_on_its_local_half_hour(
     assert mock_fetch.await_count == 1
 
 
+def _count_state_rows(hass: HomeAssistant, entity_ids: set[str], start: datetime) -> int:
+    """Rows the Recorder actually wrote to its states table since ``start``."""
+    total = 0
+    for entity_id in entity_ids:
+        rows = history.state_changes_during_period(
+            hass, start, entity_id=entity_id, include_start_time_state=False
+        )
+        total += len(rows.get(entity_id, []))
+    return total
+
+
 async def test_recorder_write_amplification(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory, mock_fetch: AsyncMock
 ) -> None:
@@ -481,6 +518,7 @@ async def test_recorder_write_amplification(
             writes.append(event.data["entity_id"])
             sizes.append(len(json.dumps(dict(event.data["new_state"].attributes), default=str)))
 
+    start = dt_util.utcnow()
     unsub = hass.bus.async_listen(EVENT_STATE_CHANGED, _count)
     moment = datetime(2027, 3, 29, 0, 15, 5, tzinfo=KYIV)
     for _ in range(96):  # every quarter hour for 24 h
@@ -489,11 +527,13 @@ async def test_recorder_write_amplification(
         await hass.async_block_till_done()
         moment += timedelta(minutes=15)
     unsub()
+    await async_wait_recording_done(hass)
+    rows = await get_instance(hass).async_add_executor_job(_count_state_rows, hass, ours, start)
     refreshes = mock_fetch.await_count - 1
     print(
-        f"recorder: refreshes={refreshes} state_writes={len(writes)} "
+        f"recorder: refreshes={refreshes} state_events={len(writes)} db_state_rows={rows} "
         f"max_attr_bytes={max(sizes)} entities={len(ours)}"
     )
     assert refreshes == 48
-    assert len(writes) <= refreshes * len(ours)
+    assert 0 < rows <= refreshes * len(ours)
     assert max(sizes) < 2048  # no matrix in recorded attributes
