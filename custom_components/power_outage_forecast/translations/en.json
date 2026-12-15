@@ -1,0 +1,248 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Power outage forecast",
+        "description": "Choose the sensor that shows grid power and how to read it.",
+        "data": {
+          "name": "Name",
+          "source_entity_id": "Grid state sensor",
+          "polarity": "Polarity",
+          "history_days": "History window",
+          "timezone": "Time zone"
+        },
+        "data_description": {
+          "source_entity_id": "Binary sensor that reports whether grid power is present.",
+          "history_days": "Local calendar days of Recorder history to analyse (Recorder must keep at least this many days).",
+          "timezone": "IANA time zone, for example Europe/Kyiv. Defaults to the Home Assistant time zone."
+        }
+      },
+      "provider": {
+        "title": "Schedule provider",
+        "description": "Optional. The forecast works without a provider.",
+        "data": {
+          "provider": "Schedule provider",
+          "provider_entry_id": "Provider entry",
+          "stale_after_minutes": "Provider data is stale after"
+        },
+        "data_description": {
+          "provider_entry_id": "The DTEK KREM Outages entry to read; install and configure that integration separately.",
+          "stale_after_minutes": "Minutes without confirmed provider data before it is marked stale."
+        }
+      },
+      "provider_group": {
+        "title": "Confirm outage group",
+        "description": "Select the outage group for your address. It is never guessed.",
+        "data": {
+          "provider_group": "Outage group"
+        }
+      },
+      "reporting": {
+        "title": "Discord report",
+        "description": "Optional daily report through a Discord webhook.",
+        "data": {
+          "discord_webhook_url": "Discord webhook URL",
+          "clear_webhook": "Remove stored webhook",
+          "report_time": "Daily report time",
+          "language": "Report language",
+          "include_address": "Include full address in reports"
+        },
+        "data_description": {
+          "discord_webhook_url": "Optional. Copy it from the Discord channel settings (Integrations → Webhooks). Leave empty to keep the stored webhook or to disable reports.",
+          "include_address": "Off by default. The address comes from the provider and is never shown otherwise."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure source",
+        "description": "Changing the sensor, polarity, window or time zone discards the stored forecast.",
+        "data": {
+          "source_entity_id": "Grid state sensor",
+          "polarity": "Polarity",
+          "history_days": "History window",
+          "timezone": "Time zone"
+        },
+        "data_description": {
+          "source_entity_id": "Binary sensor that reports whether grid power is present.",
+          "history_days": "Local calendar days of Recorder history to analyse (Recorder must keep at least this many days).",
+          "timezone": "IANA time zone, for example Europe/Kyiv. Defaults to the Home Assistant time zone."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a name.",
+      "invalid_entity": "Select a binary sensor.",
+      "invalid_polarity": "Select a polarity.",
+      "invalid_history_days": "Use 1 to 365 days.",
+      "invalid_timezone": "Unknown time zone.",
+      "invalid_provider": "Unknown provider.",
+      "invalid_stale_minutes": "Use 1 to 1440 minutes.",
+      "provider_entry_required": "Select the provider entry.",
+      "provider_unavailable": "The provider is not available. Check that its integration is installed and loaded.",
+      "provider_invalid_response": "The provider returned data in an unexpected format.",
+      "provider_no_groups": "The provider entry has no outage group.",
+      "provider_group_required": "Select one outage group.",
+      "provider_group_invalid": "This group is not offered by the provider.",
+      "invalid_webhook": "Use a Discord webhook URL on discord.com (from the channel's Integrations → Webhooks)."
+    },
+    "abort": {
+      "already_configured": "This sensor is already configured.",
+      "reconfigure_successful": "Reconfiguration saved."
+    }
+  },
+  "options": {
+    "step": {
+      "provider": {
+        "title": "Schedule provider",
+        "description": "Optional. The forecast works without a provider.",
+        "data": {
+          "provider": "Schedule provider",
+          "provider_entry_id": "Provider entry",
+          "stale_after_minutes": "Provider data is stale after"
+        },
+        "data_description": {
+          "provider_entry_id": "The DTEK KREM Outages entry to read; install and configure that integration separately.",
+          "stale_after_minutes": "Minutes without confirmed provider data before it is marked stale."
+        }
+      },
+      "provider_group": {
+        "title": "Confirm outage group",
+        "description": "Select the outage group for your address. It is never guessed.",
+        "data": {
+          "provider_group": "Outage group"
+        }
+      },
+      "reporting": {
+        "title": "Discord report",
+        "description": "Optional daily report through a Discord webhook.",
+        "data": {
+          "discord_webhook_url": "Discord webhook URL",
+          "clear_webhook": "Remove stored webhook",
+          "report_time": "Daily report time",
+          "language": "Report language",
+          "include_address": "Include full address in reports"
+        },
+        "data_description": {
+          "discord_webhook_url": "Optional. Copy it from the Discord channel settings (Integrations → Webhooks). Leave empty to keep the stored webhook or to disable reports.",
+          "include_address": "Off by default. The address comes from the provider and is never shown otherwise."
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a name.",
+      "invalid_entity": "Select a binary sensor.",
+      "invalid_polarity": "Select a polarity.",
+      "invalid_history_days": "Use 1 to 365 days.",
+      "invalid_timezone": "Unknown time zone.",
+      "invalid_provider": "Unknown provider.",
+      "invalid_stale_minutes": "Use 1 to 1440 minutes.",
+      "provider_entry_required": "Select the provider entry.",
+      "provider_unavailable": "The provider is not available. Check that its integration is installed and loaded.",
+      "provider_invalid_response": "The provider returned data in an unexpected format.",
+      "provider_no_groups": "The provider entry has no outage group.",
+      "provider_group_required": "Select one outage group.",
+      "provider_group_invalid": "This group is not offered by the provider.",
+      "invalid_webhook": "Use a Discord webhook URL on discord.com (from the channel's Integrations → Webhooks)."
+    }
+  },
+  "selector": {
+    "polarity": {
+      "options": {
+        "on_is_grid": "on = grid present, off = outage",
+        "on_is_outage": "on = outage, off = grid present (inverted)"
+      }
+    },
+    "provider": {
+      "options": {
+        "none": "None",
+        "dtek_krem": "DTEK KREM (via the DTEK KREM Outages integration)"
+      }
+    },
+    "language": {
+      "options": {
+        "uk": "Українська",
+        "en": "English"
+      }
+    },
+    "mode": {
+      "options": {
+        "test": "Test (does not mark today's report as sent)",
+        "production": "Production (counts as today's report)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "forecast": {
+        "name": "Forecast"
+      },
+      "risk": {
+        "name": "Outage risk now",
+        "state": {
+          "high": "High",
+          "variable": "Variable",
+          "low": "Low"
+        }
+      },
+      "next_start": {
+        "name": "Next outage start"
+      },
+      "next_end": {
+        "name": "Next outage end"
+      },
+      "expected_duration": {
+        "name": "Expected outage today"
+      },
+      "provider": {
+        "name": "Provider schedule"
+      },
+      "forecast_accuracy": {
+        "name": "Forecast accuracy"
+      }
+    },
+    "binary_sensor": {
+      "expected": {
+        "name": "Outage expected now"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_found": {
+      "message": "Power Outage Forecast entry not found."
+    },
+    "entry_not_loaded": {
+      "message": "The entry is not loaded."
+    },
+    "invalid_mode": {
+      "message": "Mode must be test or production."
+    },
+    "reporting_unavailable": {
+      "message": "Discord reporting is not configured for this entry."
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh",
+      "description": "Rebuild the forecast of one entry now.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entry",
+          "description": "The Power Outage Forecast entry."
+        }
+      }
+    },
+    "send_report": {
+      "name": "Send report",
+      "description": "Send the Discord report of one entry.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Entry",
+          "description": "The Power Outage Forecast entry."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "Test does not change the daily send record; production does."
+        }
+      }
+    }
+  }
+}

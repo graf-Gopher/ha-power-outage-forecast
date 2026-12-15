@@ -1,0 +1,23 @@
+refresh:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: power_outage_forecast
+send_report:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: power_outage_forecast
+    mode:
+      required: true
+      default: test
+      selector:
+        select:
+          translation_key: mode
+          options:
+            - test
+            - production
