@@ -43,14 +43,14 @@ def session() -> Iterator[FakeSession]:
 
 
 @pytest.mark.parametrize(
-    "url",
+    "url",  # hostile test inputs: each must be rejected before any request
     [
-        "http://discord.com/api/webhooks/1/test_token_value_x",  # NOSONAR: must be rejected
+        "http://discord.com/api/webhooks/1/test_token_value_x",  # NOSONAR
         "https://discordapp.com/api/webhooks/1/test_token_value_x",
         "https://canary.discord.com/api/webhooks/1/test_token_value_x",
         "https://discord.com.example.org/api/webhooks/1/test_token_value_x",
         "https://discord.com@example.org/api/webhooks/1/test_token_value_x",
-        "https://user:pass@discord.com/api/webhooks/1/test_token_value_x",  # NOSONAR: must be rejected
+        "https://user:pass@discord.com/api/webhooks/1/test_token_value_x",  # NOSONAR
         "https://discord.com:8443/api/webhooks/1/test_token_value_x",
         "https://discord.com/api/webhooks/1/test_token_value_x?wait=true",
         "https://discord.com/api/webhooks/1/test_token_value_x#frag",
