@@ -126,19 +126,23 @@ view: week                            # optional: week (typical week) or dates (
 show_provider: true                   # optional, default true
 ```
 
-The card shows:
+The card shows, in separate blocks with headings and icons:
 
+- **Today**: the outage risk of the current half-hour (High, Variable, Low or
+  Unknown) and the expected outage hours today (historical High half-hours, as
+  the *Expected outage today* sensor counts them; Unknown when the whole day has
+  no data). Both come from history: a pattern, not a guarantee.
 - **Historical heatmap**: rows Monday–Sunday (or the next 7 dates), columns
-  00:00–24:00 in half-hours; red High (striped), yellow Variable, green Low,
-  grey Unknown (dotted). Legend, last update, history coverage and a warning
-  when the history is short.
-- **Details** of the selected half-hour: interval (the last one ends at 24:00),
-  category, weighted frequency (shown rounded; the category uses the unrounded
-  value), `n` observations and how many had an outage.
-- **Table** of every High, Variable, High + Variable, Low and Unknown period per day.
-- **Provider schedule** as its own dated heatmap and table with the source of
-  each day (daily, weekly plan, no schedule), freshness, the address notice
-  status and errors, plus a **today / tomorrow** comparison with history.
+  00:00–24:00 in half-hours, in solid colours: red High, yellow Variable, green
+  Low, grey Unknown. The current half-hour pulses gently. Legend, last update,
+  history coverage and a warning when the history is short. Selecting a cell
+  shows one line: interval (the last one ends at 24:00), category, weighted
+  frequency and `n` observations.
+- **Provider schedule** as its own heatmap in the same row order as the history:
+  Monday–Sunday with each row's date in the typical-week view, by date in the
+  next-7-days view. Freshness, the address notice and provider errors are shown
+  when they matter; the selected cell's line names the source (daily, weekly
+  plan, no schedule).
 - **Grid now**: the measured state of your grid sensor, independent of the
   forecast and the schedule.
 
@@ -149,9 +153,10 @@ no history yet the schedule still shows and the card says why.
 
 Keyboard and touch: Tab moves into a heatmap, arrow keys move by half-hour and
 day, Home/End jump to 00:00 / 23:30, Ctrl+Home/End to the first and last day;
-the details follow the focus. On touch screens cells are at least 24 px and the
+the one-line hint follows the focus. On touch screens cells are at least 24 px and the
 heatmap scrolls sideways with the day names kept in view. Every cell has a text
-label for screen readers and the tables give the same data as text.
+label for screen readers with its category, frequency and samples (or schedule
+source). Animations stop when the system asks for reduced motion.
 
 Themes: the card uses your theme's variables (`--error-color`,
 `--warning-color`, `--success-color`, `--disabled-color`, text and card
