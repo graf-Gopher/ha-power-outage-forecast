@@ -1,6 +1,6 @@
 // The required check of this repository. Runs on every push and PR on dev-order's agent: a secret scan over the full
 // history, the pre-commit hooks (ruff, mypy and the file checks), pytest with coverage in a pinned Python container,
-// the code scanners, then SonarQube's analysis, whose quality gate decides the build (UNSTABLE while SonarQube is
+// ESLint and the Playwright tests of the Lovelace card in a pinned Playwright container, the code scanners, then SonarQube's analysis, whose quality gate decides the build (UNSTABLE while SonarQube is
 // down). A failed build's console goes to VictoriaLogs (consoleLogs of the `ci` library of graf-Gopher/dev-automation).
 // GitHub Actions runs only the HACS and hassfest validations.
 @Library('ci') _
@@ -15,6 +15,8 @@ pipeline {
     // Python must match .python-version; uv must match AGENT-NOTES.md. Images are pinned by digest.
     PYTHON_IMAGE = 'python:3.14.11-bookworm@sha256:79db614891363dab29381bf6fd091cad93450a35e6dc2305465e327d7796bb0d'
     UV_VERSION = '0.13.16'
+    // Playwright's image carries Node and Chromium; its version must match @playwright/test in package-lock.json.
+    PLAYWRIGHT_IMAGE = 'mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe'
     SEMGREP_IMAGE = 'semgrep/semgrep:1.186.0@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1'
     TRIVY_IMAGE = 'aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36'
     OSV_SCANNER_IMAGE = 'ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde'
@@ -55,21 +57,38 @@ pipeline {
         }
       }
     }
+    // The card: npm ci, ESLint, Playwright against the synthetic harness (never a live Home Assistant). Writes
+    // coverage/lcov.info for SonarQube and the README screenshots in test-results/screenshots.
+    stage('Frontend') {
+      steps {
+        sh 'rm -rf coverage test-results'
+        sh '''
+          docker run --rm --shm-size=1g -v "$PWD:/src" -w /src -e CI=true -e HOME=/tmp -e OWNER="$(id -u):$(id -g)" \
+            "$PLAYWRIGHT_IMAGE" sh ci/frontend.sh
+        '''
+      }
+      post {
+        always {
+          junit testResults: 'reports/frontend-junit.xml', allowEmptyResults: false
+          archiveArtifacts artifacts: 'test-results/screenshots/*.png', allowEmptyArchive: true
+        }
+      }
+    }
     stage('Code Scans') {
       steps {
         script {
           parallel(
             semgrep: {
-              sh 'docker run --rm -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" semgrep scan --metrics=off --config p/python --exclude .venv --sarif --output reports/semgrep.sarif'
+              sh 'docker run --rm -v "$PWD:/src" -w /src "$SEMGREP_IMAGE" semgrep scan --metrics=off --config p/python --config p/javascript --exclude .venv --exclude node_modules --sarif --output reports/semgrep.sarif'
             },
             trivy: {
-              sh 'docker run --rm -v "$PWD:/src" -w /src "$TRIVY_IMAGE" fs --scanners vuln,misconfig --skip-dirs .venv --format sarif --output reports/trivy.sarif .'
+              sh 'docker run --rm -v "$PWD:/src" -w /src "$TRIVY_IMAGE" fs --scanners vuln,misconfig --skip-dirs .venv --skip-dirs node_modules --format sarif --output reports/trivy.sarif .'
             },
             osv: {
               // osv-scanner exits 1 when it finds vulnerabilities (the quality gate decides) and writes absolute URIs.
               sh '''
                 rc=0
-                docker run --rm -v "$PWD:/src" -w /src "$OSV_SCANNER_IMAGE" scan source --format sarif --output-file reports/osv.sarif uv.lock || rc=$?
+                docker run --rm -v "$PWD:/src" -w /src "$OSV_SCANNER_IMAGE" scan source --format sarif --output-file reports/osv.sarif --lockfile uv.lock --lockfile package-lock.json || rc=$?
                 [ "$rc" -le 1 ]
                 sed -i 's#file:///src/##g' reports/osv.sarif
               '''

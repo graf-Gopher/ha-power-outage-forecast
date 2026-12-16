@@ -11,3 +11,8 @@ htmlcov/
 *private*.csv
 history*.csv
 .scannerwork/
+# Card tooling: npm packages, Playwright output and JavaScript coverage.
+node_modules/
+test-results/
+playwright-report/
+coverage/

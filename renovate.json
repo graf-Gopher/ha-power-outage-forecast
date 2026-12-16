@@ -1,6 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["local>graf-Gopher/dev-automation:renovate"],
-  "enabledManagers": ["github-actions", "pep621", "pre-commit", "custom.regex"],
-  "addLabels": ["dependencies"]
+  "enabledManagers": ["github-actions", "pep621", "pre-commit", "npm", "custom.regex"],
+  "addLabels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "The Playwright image of the Jenkinsfile must match @playwright/test",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "playwright"
+    }
+  ]
 }

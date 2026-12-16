@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Power Outage Forecast card harness</title>
+    <style>
+      body { margin: 0; padding: 12px; font-family: Roboto, "Noto Sans", Arial, sans-serif; background: var(--primary-background-color); }
+      html.light { --primary-background-color: #fafafa; --card-background-color: #ffffff; --primary-text-color: #212121;
+        --secondary-text-color: #616161; --secondary-background-color: #f0f0f0; --divider-color: #e0e0e0; --primary-color: #03a9f4; }
+      html.dark { --primary-background-color: #111111; --card-background-color: #1c1c1c; --primary-text-color: #e1e1e1;
+        --secondary-text-color: #9b9b9b; --secondary-background-color: #282828; --divider-color: #3a3a3a; --primary-color: #4fc3f7;
+        --text-primary-color: #111111; }
+    </style>
+  </head>
+  <body>
+    <div id="mount"></div>
+    <script type="module" src="./fake-hass.js"></script>
+  </body>
+</html>

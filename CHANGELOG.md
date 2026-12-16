@@ -5,6 +5,10 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - Unreleased
+
+The release date is set when the owner tags `v0.1.0`.
+
 ### Added
 
 - Local forecast core: weighted 7 x 48 historical outage matrix from the Recorder
@@ -27,3 +31,22 @@ All notable changes are documented here. The format follows
   refresh, last-good stale fallback, address notices without address fields,
   comparison with historical High/Low, and next interval from the current daily
   schedule before history. See `docs/provider.md`.
+- Lovelace card `custom:power-outage-forecast-card`, served locally and loaded
+  on every frontend page while an entry is loaded (storage and YAML dashboards,
+  no dashboard change): weekly 7 x 48 heatmap and the next 7 dates, legend,
+  details with interval, weighted frequency, `n`, outage count and category,
+  24:00 end of day, complete period table, provider dated heatmap and table,
+  today/tomorrow comparison, address notice status, independent grid state,
+  editor with an entry picker, keyboard and touch access, light/dark themes,
+  English and Ukrainian.
+- WebSocket commands `power_outage_forecast/get` and `power_outage_forecast/subscribe`
+  for any signed-in user and a loaded entry of this integration; versioned payload
+  without webhook, address or raw history; subscriptions close on unsubscribe,
+  disconnect, reload and unload.
+- Card checks in Jenkins: ESLint and Playwright (desktop and phone, Chromium) in a
+  pinned Playwright image against a synthetic harness, with card coverage for
+  SonarQube; semgrep also runs its JavaScript rules, osv-scanner reads
+  `package-lock.json`.
+- README with installation, update, uninstall, card setup, Recorder, algorithm,
+  troubleshooting and privacy; release checklist and the owner's smoke test in
+  `docs/acceptance.md`.

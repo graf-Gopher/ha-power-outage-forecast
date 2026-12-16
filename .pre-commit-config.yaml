@@ -32,6 +32,12 @@ repos:
         language: system
         pass_filenames: false
         types: [python]
+      # Needs `npm ci`; Jenkins runs ESLint in its Frontend stage (ci/build.sh skips this hook).
+      - id: eslint
+        name: eslint
+        entry: npx --no-install eslint
+        language: system
+        files: ^(custom_components/power_outage_forecast/frontend/|tests/frontend/).*\.js$
       - id: pytest
         name: pytest
         entry: .venv/bin/pytest -q
