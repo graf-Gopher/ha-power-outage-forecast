@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from custom_components.power_outage_forecast import reporting
+from custom_components.power_outage_forecast import report_compose
 from custom_components.power_outage_forecast.forecast import build_matrix
 from custom_components.power_outage_forecast.models import ForecastMatrix, GridState
 from custom_components.power_outage_forecast.providers.base import (
@@ -20,14 +20,14 @@ from custom_components.power_outage_forecast.providers.base import (
     ScheduleSource,
     SlotStatus,
 )
-from custom_components.power_outage_forecast.report_strings import STRINGS
-from custom_components.power_outage_forecast.reporting import (
+from custom_components.power_outage_forecast.report_compose import (
     LIMIT_FIELD_VALUE,
     LIMIT_TOTAL,
     ReportInput,
     build_payload,
     payload_problems,
 )
+from custom_components.power_outage_forecast.report_strings import STRINGS
 
 from .conftest import KYIV, NOW, weekly_high_transitions
 
@@ -211,7 +211,7 @@ def test_payload_problems_detects_each_limit() -> None:
 
 def test_report_that_cannot_fit_raises(monkeypatch: pytest.MonkeyPatch) -> None:
     huge = {"embeds": [{"description": "d" * 5000}]}
-    monkeypatch.setattr(reporting, "_compose", lambda _data, detail: huge)
+    monkeypatch.setattr(report_compose, "_compose", lambda _data, detail: huge)
     with pytest.raises(ValueError, match="Discord limits"):
         build_payload(report())
 

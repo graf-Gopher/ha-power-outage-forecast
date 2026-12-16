@@ -31,7 +31,7 @@ from .test_reporting import (
 
 pytestmark = pytest.mark.usefixtures("recorder_mock")
 
-TOKEN = "test_token_value_a"
+TOKEN = WEBHOOK_A.rsplit("/", 1)[1]
 PAYLOAD = {"embeds": [], "allowed_mentions": {"parse": []}}
 
 
@@ -45,12 +45,12 @@ def session() -> Iterator[FakeSession]:
 @pytest.mark.parametrize(
     "url",
     [
-        "http://discord.com/api/webhooks/1/test_token_value_x",
+        "http://discord.com/api/webhooks/1/test_token_value_x",  # NOSONAR: must be rejected
         "https://discordapp.com/api/webhooks/1/test_token_value_x",
         "https://canary.discord.com/api/webhooks/1/test_token_value_x",
         "https://discord.com.example.org/api/webhooks/1/test_token_value_x",
         "https://discord.com@example.org/api/webhooks/1/test_token_value_x",
-        "https://user:pass@discord.com/api/webhooks/1/test_token_value_x",
+        "https://user:pass@discord.com/api/webhooks/1/test_token_value_x",  # NOSONAR: must be rejected
         "https://discord.com:8443/api/webhooks/1/test_token_value_x",
         "https://discord.com/api/webhooks/1/test_token_value_x?wait=true",
         "https://discord.com/api/webhooks/1/test_token_value_x#frag",
