@@ -23,11 +23,16 @@ Detailed documentation:
 
 | Component | Tested |
 | --- | --- |
-| Home Assistant | 2026.12.2 (minimum in `hacs.json`) |
+| Home Assistant | 2026.12.2 (recommended) and 2026.12.0 (temporary, see below); minimum in `hacs.json`: 2026.12.0 |
 | Python | 3.14.11 (Home Assistant requires >= 3.14.2) |
 | Browsers | Chromium in CI (Playwright 1.66); the card uses only standard web components |
 
-Older Home Assistant versions are not claimed.
+Home Assistant 2026.12.0 is supported **temporarily**, while the maintainer's own
+installation still runs it: CI runs the full test suite on it, and support ends
+when that installation is upgraded (a later release raises the minimum back to
+2026.12.2). 2026.12.2 is recommended: from that version Home Assistant no longer
+loads the vulnerable orjson 3.13.0 (it maps `import orjson` to meteorjson).
+2026.12.1 is not tested. Older versions are not claimed.
 
 ## Installation
 

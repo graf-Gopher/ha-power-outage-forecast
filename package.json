@@ -1,6 +1,6 @@
 {
   "name": "ha-power-outage-forecast-card",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Lint and browser tests of the Power Outage Forecast Lovelace card; the card itself needs no build.",
   "license": "MIT",

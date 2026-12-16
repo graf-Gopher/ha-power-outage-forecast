@@ -5,6 +5,18 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-16
+
+### Changed
+
+- Minimum Home Assistant version lowered to 2026.12.0 (`hacs.json`),
+  **temporarily**, while the maintainer's installation still runs it; 2026.12.2
+  stays recommended. No code change: the whole test suite passes on both.
+- CI: Jenkins also runs the test suite on Home Assistant 2026.12.0 in a
+  disposable environment (`ci/compat.sh`). That lane needs the real orjson
+  3.13.0 (four unpatched CVEs) because 2026.12.0 has no meteorjson-orjson shim;
+  it is test-only and not in a committed lockfile.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
