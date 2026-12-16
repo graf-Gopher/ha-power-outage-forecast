@@ -216,12 +216,15 @@ async def test_reporting_failure_manual_429_is_remembered(
     freezer.move_to(at(13))
     entry = reporting_entry()
     await setup(hass, entry)
-    session.script = [FakeResponse(429, {"retry_after": 600})]
-    with pytest.raises(HomeAssistantError, match="http_429"):
-        await send(hass, entry, "test")
-    with pytest.raises(HomeAssistantError, match="rate limit"):
-        await send(hass, entry, "test")
-    assert len(session.calls) == 1
-    await advance(hass, freezer, timedelta(minutes=11))
+    # Discord asks for 10 minutes, or gives no hint: both wait at least 15 minutes.
+    session.script = [FakeResponse(429, {"retry_after": 600}), FakeResponse(429)]
+    for expected_calls in (1, 2):
+        with pytest.raises(HomeAssistantError, match="http_429"):
+            await send(hass, entry, "test")
+        await advance(hass, freezer, timedelta(minutes=11))
+        with pytest.raises(HomeAssistantError, match="rate limit"):
+            await send(hass, entry, "test")
+        assert len(session.calls) == expected_calls
+        await advance(hass, freezer, timedelta(minutes=5))
     await send(hass, entry, "test")
-    assert len(session.calls) == 2
+    assert len(session.calls) == 3

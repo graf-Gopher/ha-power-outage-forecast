@@ -148,6 +148,7 @@ async def test_reporting_security_invalid_stored_webhook_is_not_used(
         ({"retry_after": 1e308}, {}, 86400.0),
         (None, {"Retry-After": "Infinity"}, None),
         (None, {"Retry-After": "7"}, 7.0),
+        ({"retry_after": 10**400}, {"Retry-After": "9" * 400}, None),
     ],
 )
 async def test_reporting_security_429_wait_is_finite_and_bounded(

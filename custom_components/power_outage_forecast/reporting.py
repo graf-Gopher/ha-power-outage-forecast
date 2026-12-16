@@ -83,7 +83,7 @@ def _seconds(value: Any) -> float | None:
         return None
     try:
         seconds = float(value)
-    except TypeError, ValueError:
+    except TypeError, ValueError, OverflowError:
         return None
     if not math.isfinite(seconds) or seconds < 0:
         return None
@@ -385,9 +385,13 @@ class ReportScheduler:
         )
 
     @staticmethod
-    def _note_rate_limit(err: DeliveryError, state: ReportState, now: datetime) -> None:
-        if err.retry_after is not None:
-            state.rate_limited_until = now + timedelta(seconds=err.retry_after)
+    def _note_rate_limit(err: DeliveryError, state: ReportState, now: datetime) -> bool:
+        """Remember a 429 for every later send: Discord's wait, at least 15 minutes."""
+        if err.code != "http_429":
+            return False
+        wait = max(RETRY_INTERVAL, timedelta(seconds=err.retry_after or 0))
+        state.rate_limited_until = now + wait
+        return True
 
     async def async_send(self, mode: Mode) -> None:
         """Manual send. ``test`` never changes the daily dedupe; ``production`` does on 2xx."""
@@ -408,8 +412,7 @@ class ReportScheduler:
             try:
                 await async_post(self.hass, self._webhook, payload)
             except DeliveryError as err:
-                if err.retry_after is not None:
-                    self._note_rate_limit(err, state, now)
+                if self._note_rate_limit(err, state, now):
                     await self._async_save(state)
                 raise HomeAssistantError(f"Discord report was not delivered ({err.code})") from None
             if mode == "production":
