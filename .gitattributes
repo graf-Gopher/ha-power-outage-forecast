@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Test fixtures keep their bytes (the CSV has the CRLF endings of Home Assistant's export).
+tests/fixtures/** -text
+*.png binary
