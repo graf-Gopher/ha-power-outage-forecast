@@ -456,7 +456,8 @@ class ReportScheduler:
 # ---------------------------------------------------------------- module hooks
 
 
-async def async_setup_reporting(
+# The core awaits this hook (T-01 contract), so it stays a coroutine.
+async def async_setup_reporting(  # NOSONAR
     hass: HomeAssistant, entry: PowerOutageConfigEntry, runtime: RuntimeData
 ) -> Callable[[], None] | None:
     """Start daily reporting for one entry (T-01 hook)."""
