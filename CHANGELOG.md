@@ -5,6 +5,26 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Changed
+
+- Card redesign: larger type (body 16 px, figures 24 px), solid heatmap colours
+  without stripes or dots, Today / history / provider blocks separated with
+  headings and icons, restrained animations (pulse on the current half-hour,
+  smooth transitions) that stop under reduced motion.
+- New **Today** block: outage risk of the current half-hour and expected outage
+  hours today, from history.
+- The provider heatmap uses the history's row order: Monday–Sunday in the
+  typical-week view, by date in the next-7-days view.
+- The selected cell's details are one line under the heatmap.
+
+### Removed
+
+- The period tables of the history and the provider, and the today/tomorrow
+  comparison lists from the card (the sensors' attributes are unchanged). Each
+  heatmap cell keeps a full screen-reader label.
+
 ## [0.1.1] - 2026-12-16
 
 ### Changed

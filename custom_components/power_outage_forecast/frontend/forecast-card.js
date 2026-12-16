@@ -2,11 +2,11 @@
 // Data comes from the authenticated WebSocket command power_outage_forecast/subscribe. The DOM is built with
 // textContent only, so no value from Home Assistant is ever parsed as HTML.
 
-import { STYLE, h } from "./forecast-dom.js";
+import { STYLE, h, icon } from "./forecast-dom.js";
 import "./forecast-editor.js";
 import { grid, legend } from "./forecast-grid.js";
 import { languageOf, translator } from "./forecast-i18n.js";
-import { CATEGORIES, formatFrequency, historyRow, historyRows, intervalLabel, lowCoverage } from "./forecast-model.js";
+import { CATEGORIES, formatFrequency, historyRows, intervalLabel, lowCoverage, todayFigures, weekdayOf } from "./forecast-model.js";
 import { providerSection } from "./forecast-provider.js";
 
 const CARD_TAG = "power-outage-forecast-card";
@@ -30,6 +30,7 @@ class PowerOutageForecastCard extends HTMLElement {
     this._generation = 0;
     this._view = "week";
     this._focus = {};
+    this._entered = false;
     this._language = "en";
     this._t = translator("en");
   }
@@ -161,7 +162,8 @@ class PowerOutageForecastCard extends HTMLElement {
     if (!this.shadowRoot) return;
     const t = this._t;
     const card = h("ha-card", { lang: this._language });
-    const root = h("div", { class: "card" });
+    const root = h("div", { class: this._payload && !this._entered ? "card enter" : "card" });
+    if (this._payload) this._entered = true;
     card.append(root);
     if (!this._config?.config_entry_id) {
       root.append(h("p", {}, t("no_entry")));
@@ -200,15 +202,17 @@ class PowerOutageForecastCard extends HTMLElement {
     const payload = this._payload;
     const forecast = payload.forecast || {};
     const matrix = forecast.matrix;
+    const today = todayFigures(payload);
     root.append(this._header(payload));
     if (this._notice) root.append(h("p", { class: "notice", role: "status" }, t(this._notice)));
     if (this._error) root.append(h("p", { class: "notice bad", role: "status" }, this._errorText(this._error)));
-    root.append(h("p", { class: "muted" }, t("grid_note")));
+    root.append(this._todayBlock(today));
 
-    root.append(h("h3", {}, t("history_heading")));
+    const section = h("section", { class: "block", "aria-label": t("history_heading"), "data-testid": "history" });
+    section.append(h("h3", {}, icon("history"), t("history_heading")));
     if (matrix) {
       const coverage = matrix.coverage || {};
-      root.append(
+      section.append(
         h(
           "p",
           { class: "muted" },
@@ -216,19 +220,58 @@ class PowerOutageForecastCard extends HTMLElement {
           t("coverage", { days: coverage.days_with_data, window: coverage.window_days }),
         ),
       );
-      if (lowCoverage(matrix)) root.append(h("p", { class: "notice" }, t("low_coverage")));
-      root.append(this._viewToggle());
-      const rows = historyRows(payload, this._view);
-      root.append(this._historyGrid(rows, matrix));
-      root.append(legend(this._t, CATEGORIES, (c) => `c-${c}`, (c) => t(`cat_${c}`)));
-      root.append(h("div", { class: "details", id: "history-details", role: "status", "aria-live": "polite" }, t("details_hint")));
-      root.append(h("p", { class: "muted" }, t("uncertainty", { min: matrix.min_samples })));
-      root.append(this._historyTable(rows));
+      if (lowCoverage(matrix)) section.append(h("p", { class: "notice" }, t("low_coverage")));
+      section.append(this._viewToggle());
+      section.append(this._historyGrid(historyRows(payload, this._view), today));
+      section.append(legend(this._t, CATEGORIES, (c) => `c-${c}`, (c) => t(`cat_${c}`)));
+      section.append(h("p", { class: "hint", id: "history-hint", role: "status", "aria-live": "polite" }, t("details_hint")));
+      section.append(h("p", { class: "muted" }, t("uncertainty", { min: matrix.min_samples })));
     } else {
-      root.append(h("p", { class: "notice bad", role: "status" }, t("no_forecast", { error: forecast.last_error || forecast.status })));
+      section.append(h("p", { class: "notice bad", role: "status" }, t("no_forecast", { error: forecast.last_error || forecast.status })));
     }
+    root.append(section);
 
     if (this._config.show_provider !== false) root.append(providerSection(this, payload));
+  }
+
+  /** Today block: risk of the current half-hour and expected outage hours today, from history. */
+  _todayBlock(today) {
+    const t = this._t;
+    const section = h("section", { class: "block", "aria-label": t("today_heading"), "data-testid": "today" });
+    section.append(h("h3", {}, icon("today"), t("today_heading")));
+    if (!today) {
+      section.append(h("p", { class: "muted" }, t("today_unavailable")));
+      return section;
+    }
+    const hours = today.hours === null ? t("cat_unknown") : t("hours", { h: this._number(today.hours) });
+    const stat = (testid, className, iconName, label, value, note) =>
+      h(
+        "div",
+        { class: `stat ${className}`, "data-testid": testid },
+        icon(iconName),
+        h("div", {}, h("div", { class: "label" }, label), h("div", { class: "value" }, value), note ? h("div", { class: "muted" }, note) : null),
+      );
+    section.append(
+      h(
+        "div",
+        { class: "stats" },
+        stat("risk-now", `lvl-${today.category}`, "flash", t("risk_now"), this._tr("cat_", today.category), intervalLabel(today.slot, today.slot + 1)),
+        stat(
+          "expected-today",
+          "neutral",
+          "clock",
+          t("expected_today"),
+          hours,
+          today.unknownHours > 0 && today.hours !== null ? t("today_unknown_part", { h: this._number(today.unknownHours) }) : null,
+        ),
+      ),
+    );
+    section.append(h("p", { class: "muted" }, t("today_note")));
+    return section;
+  }
+
+  _number(value) {
+    return new Intl.NumberFormat(this._locale(), { maximumFractionDigits: 1 }).format(value);
   }
 
   _header(payload) {
@@ -280,9 +323,10 @@ class PowerOutageForecastCard extends HTMLElement {
     return row.date ? `${name} ${this._date(row.date)}` : name;
   }
 
-  _historyGrid(rows, matrix) {
+  _historyGrid(rows, today) {
     const t = this._t;
-    const describe = (row, slot) => this._historyDetails(row, slot, matrix);
+    const todayWeekday = today ? weekdayOf(today.date) : null;
+    const isToday = (row) => today && (row.date ? row.date === today.date : row.weekday === todayWeekday);
     return grid(this,
       "history",
       t("history_grid_label"),
@@ -290,58 +334,26 @@ class PowerOutageForecastCard extends HTMLElement {
         key: row.key,
         label: this._rowLabel(row),
         values: row.categories,
+        today: isToday(row),
+        now: isToday(row) ? today.slot : null,
         className: (c) => `c-${c}`,
-        cellLabel: (slot) => `${this._rowLabel(row, false)} ${intervalLabel(slot, slot + 1)}: ${this._tr("cat_", row.categories[slot])}`,
-        details: (slot) => describe(row, slot),
+        cellLabel: (slot) => this._historyHint(row, slot),
+        hint: (slot) => this._historyHint(row, slot),
       })),
-      "history-details",
+      "history-hint",
     );
   }
 
-  _historyDetails(row, slot, matrix) {
+  /** One line about a history cell: day, interval, category, frequency and samples. */
+  _historyHint(row, slot) {
     const t = this._t;
     const cell = row.cells[slot] || {};
-    const category = row.categories[slot];
     const value = formatFrequency(cell.frequency_pct, this._language);
     return [
-      h("strong", {}, `${this._rowLabel(row, false)}, ${intervalLabel(slot, slot + 1)}: ${this._tr("cat_", category)}`),
-      h("br"),
+      `${this._rowLabel(row, false)}, ${intervalLabel(slot, slot + 1)}: ${this._tr("cat_", row.categories[slot])}`,
       value === null ? t("frequency_none") : t("frequency", { value }),
-      " · ",
       t("samples", { n: cell.samples ?? 0, o: cell.outage_samples ?? 0 }),
-      h("br"),
-      h("span", { class: "muted" }, t("uncertainty", { min: matrix.min_samples })),
-    ];
-  }
-
-  /** Accessible grid: roving tabindex, arrow/Home/End keys, details on focus, tap or click. */
-  _historyTable(rows) {
-    const t = this._t;
-    const columns = ["high", "variable", "band", "low", "unknown"];
-    const caption = this._view === "dates" ? t("table_caption_dates") : t("table_caption_week");
-    return h(
-      "div",
-      { class: "scroll" },
-      h(
-        "table",
-        { "data-testid": "history-table" },
-        h("caption", {}, caption),
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, t("col_day")), columns.map((c) => h("th", { scope: "col" }, t(`cat_${c}`))))),
-        h(
-          "tbody",
-          {},
-          rows.map((row) => {
-            const periods = historyRow(row.categories);
-            return h(
-              "tr",
-              {},
-              h("th", { scope: "row" }, this._rowLabel(row, false)),
-              columns.map((c) => h("td", {}, periods[c].length ? periods[c].join(", ") : t("none"))),
-            );
-          }),
-        ),
-      ),
-    );
+    ].join(" · ");
   }
 
   _time(iso, timeZone) {
