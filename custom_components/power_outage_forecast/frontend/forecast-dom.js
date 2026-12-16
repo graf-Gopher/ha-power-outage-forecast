@@ -92,7 +92,9 @@ export const STYLE = `
   .stat.lvl-low .icon { color: var(--pof-low); }
   .stat .label { font-size: 14px; color: var(--secondary-text-color, #5f5f5f); }
   .stat .value { font-size: 24px; font-weight: 600; }
-  .toggle { display: inline-flex; margin: 4px 0 12px; border: 1px solid var(--pof-divider); border-radius: 18px; overflow: hidden; }
+  .toggle { display: inline-flex; margin: 4px 0 12px; border: 1px solid var(--pof-divider); border-radius: 18px; }
+  .toggle button:first-child { border-radius: 17px 0 0 17px; }
+  .toggle button:last-child { border-radius: 0 17px 17px 0; }
   .toggle button { font: inherit; font-size: 15px; color: inherit; background: none; border: 0; padding: 8px 16px; min-height: 40px; cursor: pointer;
     transition: background-color .2s ease, color .2s ease; }
   .toggle button[aria-pressed="true"] { background: var(--primary-text-color, #212121); color: var(--ha-card-background, var(--card-background-color, #fff));

@@ -221,6 +221,20 @@ test("controls keep readable contrast in the light theme", async ({ page }) => {
   expect(ratio).toBeGreaterThanOrEqual(4.5);
 });
 
+test("keyboard focus on the view toggle stays visible", async ({ page }) => {
+  await openCard(page, "theme=light");
+  const button = page.getByRole("button", { name: "Typical week" });
+  await button.focus();
+  await page.keyboard.press("Tab");
+  const next = page.getByRole("button", { name: "Next 7 days" });
+  await expect(next).toBeFocused();
+  const style = await next.evaluate((el) => {
+    const own = getComputedStyle(el);
+    return { outline: own.outlineStyle, width: own.outlineWidth, clip: getComputedStyle(el.parentElement).overflow };
+  });
+  expect(style).toEqual({ outline: "solid", width: "3px", clip: "visible" });
+});
+
 test("reduced motion stops the pulse", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openCard(page);
