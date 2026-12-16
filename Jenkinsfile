@@ -25,6 +25,21 @@ pipeline {
         sh 'gitleaks git --config .gitleaks.toml --redact --verbose --no-banner --no-color .'
       }
     }
+    // Fails when the repository carries agent standards: .agents/core/, .agent-standards.yml, or any entry under
+    // .claude/skills/ or .agents/skills/ (the same check as ciPipeline of the `ci` library).
+    stage('Copied agent standards') {
+      steps {
+        sh '''
+          found=$( { ls -d .agents/core .agent-standards.yml 2>/dev/null; find .claude/skills .agents/skills -mindepth 1 -maxdepth 1 2>/dev/null; } )
+          if [ -n "$found" ]; then
+            echo "Copied agent standards found; a project keeps no copy of them:"
+            echo "$found" | sed 's/^/  /'
+            echo "Remove them with scripts/clean-project.py from ute-workspace/agent-standards."
+            exit 1
+          fi
+        '''
+      }
+    }
     stage('Lint and Test') {
       steps {
         sh 'rm -rf reports coverage.xml && mkdir reports'
