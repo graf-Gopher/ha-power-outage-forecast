@@ -14,7 +14,10 @@ trap 'rm -rf "$VENV"; chown -R "$OWNER" /src' EXIT
 pip install --quiet --root-user-action=ignore "uv==${UV_VERSION}"
 # --no-config: the project's [tool.uv] exclude-dependencies (orjson) must not apply to this lane.
 uv venv --quiet --no-config --python "$(command -v python3)" "$VENV"
+# No lockfile here: --exclude-newer keeps the resolution reproducible and blocks fresh
+# releases. Builds stay allowed: pyric and habluetooth ship no wheel for this image.
 VIRTUAL_ENV="$VENV" uv pip install --quiet --no-config \
+  --exclude-newer 2026-12-16T00:00:00Z \
   homeassistant==2026.12.0 pytest-homeassistant==2026.12.0 orjson==3.13.0
 VIRTUAL_ENV="$VENV" uv pip check --no-config
 "$VENV/bin/python" - <<'PY'

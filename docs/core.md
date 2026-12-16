@@ -14,7 +14,9 @@ the Recorder history of one binary sensor, and shows a weekly pattern of 7 days 
 The minimum in `hacs.json` is 2026.12.0 for as long as the maintainer's own
 installation runs it; Jenkins runs the whole test suite on 2026.12.0 as well
 (`ci/compat.sh`). That support is temporary and ends with a later release that
-raises the minimum back to 2026.12.2. 2026.12.1 is not tested; older versions are
+raises the minimum back to 2026.12.2. 2026.12.2 is recommended because its
+meteorjson shim maps `import orjson` to meteorjson, so it never loads orjson
+3.13.0, which has known vulnerabilities; 2026.12.0 loads the real package. 2026.12.1 is not tested; older versions are
 not claimed.
 
 ## Install
