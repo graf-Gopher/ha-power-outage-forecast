@@ -28,6 +28,8 @@ addopts = "-p no:respx"
 
 [tool.coverage.run]
 source = ["custom_components/power_outage_forecast"]
+# Paths in coverage.xml stay relative, so SonarQube finds the files outside the build container.
+relative_files = true
 branch = true
 
 [tool.ruff]

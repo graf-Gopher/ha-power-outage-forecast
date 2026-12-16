@@ -1,0 +1,6 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>graf-Gopher/dev-automation:renovate"],
+  "enabledManagers": ["github-actions", "pep621", "pre-commit", "custom.regex"],
+  "addLabels": ["dependencies"]
+}

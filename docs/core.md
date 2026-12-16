@@ -40,6 +40,13 @@ The repository is not in the default catalog; use it as a custom repository.
 Stored forecasts survive updates. A forecast stored by an incompatible version is
 discarded and rebuilt from the Recorder history.
 
+## Releases
+
+The maintainer tags `vX.Y.Z` (SemVer) on `main` once Jenkins is green on that
+commit, and publishes a GitHub Release from it; HACS offers that release as the
+update. Before tagging, `manifest.json` and `pyproject.toml` carry the same
+version, and the `[Unreleased]` notes of `CHANGELOG.md` move under it.
+
 ## Uninstall
 
 1. Settings → Devices & services → Power Outage Forecast → ⋮ → Delete for every entry.
