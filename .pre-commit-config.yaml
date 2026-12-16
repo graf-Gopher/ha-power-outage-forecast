@@ -9,8 +9,14 @@ repos:
       - id: trailing-whitespace
       - id: check-added-large-files
         args: ["--maxkb=1024"]
+      - id: mixed-line-ending
+        args: [--fix=lf]
+        # The fixture keeps the CRLF endings of Home Assistant's CSV export.
+        exclude: ^tests/fixtures/.*\.csv$
+      - id: check-merge-conflict
+      - id: detect-private-key
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.14.10
+    rev: v0.17.7
     hooks:
       - id: ruff-check
       - id: ruff-format
