@@ -12,6 +12,7 @@ from custom_components.power_outage_forecast.reporting import (
     local_instant,
     next_attempt,
     parse_report_time,
+    webhook_key,
     window,
 )
 
@@ -25,38 +26,39 @@ def kyiv(y: int, mo: int, d: int, h: int, mi: int = 0) -> datetime:
 
 
 DAY = date(2027, 3, 29)
+KEY = webhook_key("https://discord.com/api/webhooks/1/test_token_value_k")
 
 
 def test_before_window_waits_for_report_time() -> None:
-    assert next_attempt(kyiv(2027, 3, 29, 6), KYIV, SEND, ReportState(), None) == kyiv(
+    assert next_attempt(kyiv(2027, 3, 29, 6), KYIV, SEND, ReportState(), KEY) == kyiv(
         2027, 3, 29, 7, 5
     )
 
 
 def test_inside_window_sends_now() -> None:
     now = kyiv(2027, 3, 29, 9)
-    assert next_attempt(now, KYIV, SEND, ReportState(), None) == now
+    assert next_attempt(now, KYIV, SEND, ReportState(), KEY) == now
 
 
 def test_sent_today_waits_for_tomorrow() -> None:
     state = ReportState(sent_date=DAY)
-    assert next_attempt(kyiv(2027, 3, 29, 9), KYIV, SEND, state, None) == kyiv(2027, 3, 30, 7, 5)
+    assert next_attempt(kyiv(2027, 3, 29, 9), KYIV, SEND, state, KEY) == kyiv(2027, 3, 30, 7, 5)
 
 
 def test_after_cutoff_never_sends_today_or_previous_days() -> None:
     state = ReportState(sent_date=date(2027, 3, 27))
-    assert next_attempt(kyiv(2027, 3, 29, 12), KYIV, SEND, state, None) == kyiv(2027, 3, 30, 7, 5)
+    assert next_attempt(kyiv(2027, 3, 29, 12), KYIV, SEND, state, KEY) == kyiv(2027, 3, 30, 7, 5)
 
 
 def test_retry_waits_for_not_before() -> None:
     later = kyiv(2027, 3, 29, 9, 30)
     state = ReportState(attempt_date=DAY, attempts=1, not_before=later)
-    assert next_attempt(kyiv(2027, 3, 29, 9, 15), KYIV, SEND, state, None) == later
+    assert next_attempt(kyiv(2027, 3, 29, 9, 15), KYIV, SEND, state, KEY) == later
 
 
 def test_retry_after_cutoff_moves_to_tomorrow() -> None:
     state = ReportState(attempt_date=DAY, attempts=1, not_before=kyiv(2027, 3, 29, 12, 10))
-    assert next_attempt(kyiv(2027, 3, 29, 11, 55), KYIV, SEND, state, None) == kyiv(
+    assert next_attempt(kyiv(2027, 3, 29, 11, 55), KYIV, SEND, state, KEY) == kyiv(
         2027, 3, 30, 7, 5
     )
 
@@ -64,22 +66,46 @@ def test_retry_after_cutoff_moves_to_tomorrow() -> None:
 def test_old_not_before_is_ignored_on_a_new_day() -> None:
     state = ReportState(attempt_date=date(2027, 3, 28), attempts=3, not_before=kyiv(2027, 3, 30, 1))
     now = kyiv(2027, 3, 29, 8)
-    assert next_attempt(now, KYIV, SEND, state, None) == now
+    assert next_attempt(now, KYIV, SEND, state, KEY) == now
 
 
 def test_attempt_limit_and_permanent_block() -> None:
     now = kyiv(2027, 3, 29, 9)
     tomorrow = kyiv(2027, 3, 30, 7, 5)
     spent = ReportState(attempt_date=DAY, attempts=MAX_ATTEMPTS)
-    assert next_attempt(now, KYIV, SEND, spent, None) == tomorrow
-    assert next_attempt(now, KYIV, SEND, ReportState(), DAY) == tomorrow
+    assert next_attempt(now, KYIV, SEND, spent, KEY) == tomorrow
+    assert (
+        next_attempt(now, KYIV, SEND, ReportState(blocked_date=DAY, blocked_key=KEY), KEY)
+        == tomorrow
+    )
+    # A new webhook lifts the block.
+    blocked = ReportState(blocked_date=DAY, blocked_key="old")
+    assert next_attempt(now, KYIV, SEND, blocked, KEY) == now
 
 
-def test_afternoon_report_time_keeps_a_window_until_midnight() -> None:
+def test_afternoon_report_time_gets_one_attempt_without_retries() -> None:
     start, end = window(DAY, time(20, 0), KYIV)
-    assert (start, end) == (kyiv(2027, 3, 29, 20), kyiv(2027, 3, 30, 0))
-    now = kyiv(2027, 3, 29, 21)
-    assert next_attempt(now, KYIV, time(20, 0), ReportState(), None) == now
+    assert (start, end) == (kyiv(2027, 3, 29, 20), kyiv(2027, 3, 29, 20, 15))
+    assert next_attempt(kyiv(2027, 3, 29, 20, 5), KYIV, time(20, 0), ReportState(), KEY) == kyiv(
+        2027, 3, 29, 20, 5
+    )
+    retry = ReportState(attempt_date=DAY, attempts=1, not_before=kyiv(2027, 3, 29, 20, 15))
+    assert next_attempt(kyiv(2027, 3, 29, 20, 1), KYIV, time(20, 0), retry, KEY) == kyiv(
+        2027, 3, 30, 20, 0
+    )
+
+
+def test_rate_limit_carries_over_to_the_next_day() -> None:
+    limited = ReportState(attempt_date=DAY, attempts=1, rate_limited_until=kyiv(2027, 3, 30, 9, 30))
+    assert next_attempt(kyiv(2027, 3, 29, 11), KYIV, SEND, limited, KEY) == kyiv(2027, 3, 30, 9, 30)
+    # A limit past the next day's window moves the report a further day.
+    longer = ReportState(rate_limited_until=kyiv(2027, 3, 30, 12, 30))
+    assert next_attempt(kyiv(2027, 3, 29, 13), KYIV, SEND, longer, KEY) == kyiv(2027, 3, 31, 7, 5)
+
+
+def test_nothing_due_for_days_falls_back_to_a_later_report_time() -> None:
+    state = ReportState(rate_limited_until=kyiv(2027, 4, 5, 9))
+    assert next_attempt(kyiv(2027, 3, 29, 13), KYIV, SEND, state, KEY) == kyiv(2027, 4, 1, 7, 5)
 
 
 def _walk(first: datetime, report_time: time, days: int) -> list[datetime]:
@@ -88,12 +114,12 @@ def _walk(first: datetime, report_time: time, days: int) -> list[datetime]:
     now = first
     sent: list[datetime] = []
     for _ in range(days):
-        when = next_attempt(now, KYIV, report_time, state, None)
+        when = next_attempt(now, KYIV, report_time, state, KEY)
         sent.append(when)
         state.sent_date = when.astimezone(KYIV).date()
         now = when + timedelta(minutes=1)
         # A second look right after sending must not schedule the same date again.
-        assert next_attempt(now, KYIV, report_time, state, None).astimezone(KYIV).date() > (
+        assert next_attempt(now, KYIV, report_time, state, KEY).astimezone(KYIV).date() > (
             state.sent_date
         )
     return sent
@@ -124,7 +150,7 @@ def test_dst_local_time_is_kept() -> None:
 
 
 def test_state_round_trip_and_malformed_store() -> None:
-    state = ReportState(DAY, DAY, 3, kyiv(2027, 3, 29, 9))
+    state = ReportState(DAY, DAY, 3, kyiv(2027, 3, 29, 9), kyiv(2027, 3, 29, 10), DAY, "abc")
     assert ReportState.from_store(state.as_store()) == state
     assert ReportState.from_store(None) == ReportState()
     assert ReportState.from_store({"sent_date": "not a date"}) == ReportState()

@@ -28,20 +28,25 @@ Times use the entry's timezone setting.
 
 - **Daily report:** the integration sends one report per local date at the
   report time.
-- **Send window:** the window runs from the report time until 12:00. A report
-  time of 12:00 or later keeps its window until midnight.
+- **Send window:** the window runs from the report time until 12:00, and no
+  retry ever happens after 12:00. A report time of 12:00 or later gets one
+  attempt and no retries.
 - **Restart catch-up:** after Home Assistant starts or the entry reloads, a report
   that is still due today goes out about 2 minutes later, so the provider has a
   first schedule. A missed report from a previous day is never sent.
 - **Retries:** after a timeout, a network error or a 5xx answer, the next attempt
   comes 15 minutes later.
 - **Rate limit (429):** the integration waits Discord's `retry_after` (body) or
-  `Retry-After` (header), and at least 15 minutes.
+  `Retry-After` (header), and at least 15 minutes. A wait longer than one day
+  counts as one day. The wait also holds for the next day's report and for
+  manual sends.
 - **Attempt limit:** at most 20 scheduled attempts per local date, and none after
-  the window ends.
+  the window ends. Each attempt is recorded before its request goes out, so a
+  restart during a request keeps both the spacing and the limit.
 - **Permanent failures:** a redirect (3xx) or any other 4xx answer, such as a
   deleted webhook (404) or an invalid payload (400), stops attempts until the
-  next day, the next options change or the next restart. Discord temporarily
+  next day or until a different webhook is saved. A restart does not lift the
+  stop. A report that cannot be composed stops attempts the same way. Discord temporarily
   bans clients that keep sending invalid requests, so these failures are never
   retried in a loop.
 - **Delivered:** only an HTTP 2xx answer counts as delivered. The local date of
@@ -59,8 +64,8 @@ status (for example `http_404`).
 
 A scheduled send and a manual send of the same entry wait for each other. A
 request can still reach Discord when its answer is lost, for example on a
-timeout, and the retry then posts again. Delivery is at least once, not exactly
-once.
+timeout, and the retry then posts again. A report can therefore arrive twice,
+or not at all when every attempt fails; it is never exactly once.
 
 ## Content
 
@@ -100,6 +105,9 @@ dropped. `allowed_mentions` is always `{"parse": []}`, so a name such as
   error messages, diagnostics or entity attributes. Errors are reported as fixed
   codes (`http_404`, `timeout`, `network`, `invalid_webhook`), never as
   exception text that could contain the URL.
+- The entry's storage file holds only dates, counters and, after a permanent
+  failure, a 16-character SHA-256 fingerprint of the webhook, so that saving a
+  new webhook lifts the stop. The fingerprint cannot be turned back into the token.
 - Requests use Home Assistant's shared HTTP session, a 15-second timeout and no
   redirects.
 - The report never contains the home address. The DTEK adapter discards the

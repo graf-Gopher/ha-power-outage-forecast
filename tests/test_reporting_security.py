@@ -138,11 +138,27 @@ async def test_reporting_security_invalid_stored_webhook_is_not_used(
     assert "example.org" not in caplog.text
 
 
-async def test_reporting_security_429_without_hints_uses_default_spacing(
-    hass: HomeAssistant, session: FakeSession
+@pytest.mark.parametrize(
+    ("body", "headers", "expected"),
+    [
+        (["not", "a", "dict"], {"Retry-After": "soon"}, None),
+        ({"retry_after": float("inf")}, {"Retry-After": "nan"}, None),
+        ({"retry_after": True}, {}, None),
+        ({"retry_after": -5}, {"Retry-After": "-1"}, None),
+        ({"retry_after": 1e308}, {}, 86400.0),
+        (None, {"Retry-After": "Infinity"}, None),
+        (None, {"Retry-After": "7"}, 7.0),
+    ],
+)
+async def test_reporting_security_429_wait_is_finite_and_bounded(
+    hass: HomeAssistant,
+    session: FakeSession,
+    body: object,
+    headers: dict[str, str],
+    expected: float | None,
 ) -> None:
-    session.script = [FakeResponse(429, ["not", "a", "dict"], {"Retry-After": "soon"})]
+    session.script = [FakeResponse(429, body, headers)]
     with pytest.raises(DeliveryError) as err:
         await async_post(hass, WEBHOOK_A, PAYLOAD)
     assert err.value.retryable
-    assert err.value.retry_after is None
+    assert err.value.retry_after == expected

@@ -8,7 +8,9 @@ config entry or put into an exception message.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import logging
+import math
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
@@ -52,6 +54,9 @@ RETRY_CUTOFF = time(12, 0)
 MAX_ATTEMPTS = 20
 START_DELAY = timedelta(minutes=2)
 HTTP_TIMEOUT_SECONDS = 15
+# A 429 wait longer than this is treated as this (and never overflows a datetime).
+MAX_RETRY_AFTER_SECONDS = 86400
+LOOKAHEAD_DAYS = 3
 
 DATA_REPORTING: HassKey[dict[str, ReportScheduler]] = HassKey(f"{DOMAIN}_reporting")
 
@@ -72,20 +77,29 @@ class DeliveryError(Exception):
 # ------------------------------------------------------------------- delivery
 
 
+def _seconds(value: Any) -> float | None:
+    """A finite, non-negative wait clamped to one day, or ``None``."""
+    if isinstance(value, bool):
+        return None
+    try:
+        seconds = float(value)
+    except TypeError, ValueError:
+        return None
+    if not math.isfinite(seconds) or seconds < 0:
+        return None
+    return min(seconds, MAX_RETRY_AFTER_SECONDS)
+
+
 async def _retry_after(response: aiohttp.ClientResponse) -> float | None:
     """Seconds to wait from a 429 body (``retry_after``) or ``Retry-After`` header."""
     try:
         body = await response.json(content_type=None)
-        value = body.get("retry_after") if isinstance(body, dict) else None
-        if isinstance(value, int | float) and value >= 0:
-            return float(value)
     except ValueError, aiohttp.ClientError:
-        pass
-    header = response.headers.get("Retry-After")
-    try:
-        return max(float(header), 0.0) if header is not None else None
-    except ValueError:
-        return None
+        body = None
+    seconds = _seconds(body.get("retry_after")) if isinstance(body, dict) else None
+    if seconds is None:
+        seconds = _seconds(response.headers.get("Retry-After"))
+    return seconds
 
 
 async def async_post(hass: HomeAssistant, url: str, payload: dict[str, Any]) -> None:
@@ -125,6 +139,9 @@ class ReportState:
     attempt_date: date | None = None
     attempts: int = 0
     not_before: datetime | None = None
+    rate_limited_until: datetime | None = None
+    blocked_date: date | None = None
+    blocked_key: str | None = None
 
     @classmethod
     def from_store(cls, raw: Any) -> ReportState:
@@ -138,9 +155,12 @@ class ReportState:
                     date.fromisoformat(raw["attempt_date"]) if raw.get("attempt_date") else None
                 ),
                 attempts=int(raw.get("attempts", 0)),
-                not_before=(
-                    datetime.fromisoformat(raw["not_before"]) if raw.get("not_before") else None
+                not_before=_datetime(raw.get("not_before")),
+                rate_limited_until=_datetime(raw.get("rate_limited_until")),
+                blocked_date=(
+                    date.fromisoformat(raw["blocked_date"]) if raw.get("blocked_date") else None
                 ),
+                blocked_key=str(raw["blocked_key"]) if raw.get("blocked_key") else None,
             )
         except TypeError, ValueError:
             return cls()
@@ -152,11 +172,30 @@ class ReportState:
             "attempt_date": self.attempt_date.isoformat() if self.attempt_date else None,
             "attempts": self.attempts,
             "not_before": self.not_before.isoformat() if self.not_before else None,
+            "rate_limited_until": (
+                self.rate_limited_until.isoformat() if self.rate_limited_until else None
+            ),
+            "blocked_date": self.blocked_date.isoformat() if self.blocked_date else None,
+            "blocked_key": self.blocked_key,
         }
 
     def attempts_on(self, day: date) -> int:
         """Scheduled attempts already made on local date ``day``."""
         return self.attempts if self.attempt_date == day else 0
+
+    def due_on(self, day: date, webhook_key: str) -> bool:
+        """Whether a scheduled report may still be sent on local date ``day``."""
+        blocked = self.blocked_date == day and self.blocked_key == webhook_key
+        return self.sent_date != day and not blocked and self.attempts_on(day) < MAX_ATTEMPTS
+
+
+def _datetime(value: Any) -> datetime | None:
+    return datetime.fromisoformat(value) if value else None
+
+
+def webhook_key(url: str) -> str:
+    """Short one-way fingerprint of the webhook, so a new webhook lifts a block."""
+    return hashlib.sha256(url.strip().encode()).hexdigest()[:16]
 
 
 def local_instant(day: date, at: time, tz: ZoneInfo) -> datetime:
@@ -165,37 +204,38 @@ def local_instant(day: date, at: time, tz: ZoneInfo) -> datetime:
 
 
 def window(day: date, report_time: time, tz: ZoneInfo) -> tuple[datetime, datetime]:
-    """Send window of local ``day``: report time until 12:00 (or midnight if later)."""
+    """Send window of local ``day``.
+
+    From the report time until 12:00. A report time of 12:00 or later gets one
+    attempt and no retries, so no retry ever happens after 12:00.
+    """
     start = local_instant(day, report_time, tz)
     if report_time < RETRY_CUTOFF:
-        end = local_instant(day, RETRY_CUTOFF, tz)
-    else:
-        end = local_instant(day + timedelta(days=1), time(0), tz)
-    return start, end
+        return start, local_instant(day, RETRY_CUTOFF, tz)
+    return start, start + RETRY_INTERVAL
 
 
 def next_attempt(
-    now: datetime, tz: ZoneInfo, report_time: time, state: ReportState, blocked_on: date | None
+    now: datetime, tz: ZoneInfo, report_time: time, state: ReportState, key: str
 ) -> datetime:
     """When the scheduler should next try to send.
 
-    Today if the report is still due inside the window, otherwise tomorrow's
-    report time. Never a previous day.
+    The first instant, from today on, inside a day's window that respects the
+    retry spacing and any Discord rate limit. Never a previous day.
     """
     today = now.astimezone(tz).date()
-    start, end = window(today, report_time, tz)
-    due_today = (
-        today not in (state.sent_date, blocked_on)
-        and state.attempts_on(today) < MAX_ATTEMPTS
-        and now < end
-    )
-    if due_today:
-        candidate = max(now, start)
-        if state.not_before is not None and state.attempt_date == today:
+    floor = max(now, state.rate_limited_until or now)
+    for offset in range(LOOKAHEAD_DAYS):
+        day = today + timedelta(days=offset)
+        if not state.due_on(day, key):
+            continue
+        start, end = window(day, report_time, tz)
+        candidate = max(floor, start)
+        if state.not_before is not None and state.attempt_date == day:
             candidate = max(candidate, state.not_before)
         if candidate < end:
             return candidate
-    return window(today + timedelta(days=1), report_time, tz)[0]
+    return window(today + timedelta(days=LOOKAHEAD_DAYS), report_time, tz)[0]
 
 
 def parse_report_time(value: Any) -> time:
@@ -217,8 +257,8 @@ class ReportScheduler:
         self.lock = asyncio.Lock()
         self._timer: CALLBACK_TYPE | None = None
         self._unsubs: list[CALLBACK_TYPE] = []
-        self._blocked_on: date | None = None
         self._earliest: datetime | None = None
+        self._stopped = False
 
     @property
     def settings(self) -> dict[str, Any]:
@@ -256,7 +296,8 @@ class ReportScheduler:
 
     @callback
     def async_stop(self) -> None:
-        """Cancel timers (entry unload)."""
+        """Cancel timers (entry unload); a request still in flight never re-arms them."""
+        self._stopped = True
         self._cancel_timer()
         while self._unsubs:
             self._unsubs.pop()()
@@ -269,8 +310,10 @@ class ReportScheduler:
     @callback
     def _schedule(self) -> None:
         self._cancel_timer()
+        if self._stopped:
+            return
         now = dt_util.utcnow()
-        when = next_attempt(now, self.tz, self.report_time, self.state(), self._blocked_on)
+        when = next_attempt(now, self.tz, self.report_time, self.state(), self._key)
         if self._earliest is not None and when < self._earliest:
             when = self._earliest
         self._timer = async_track_point_in_utc_time(self.hass, self._on_timer, when)
@@ -285,6 +328,9 @@ class ReportScheduler:
     async def _async_scheduled(self) -> None:
         try:
             await self.async_attempt()
+        except Exception as err:  # never re-arm a failing attempt at once
+            _LOGGER.warning("Discord report for %s hit %s", self.entry.entry_id, type(err).__name__)
+            self._earliest = dt_util.utcnow() + RETRY_INTERVAL
         finally:
             self._schedule()
 
@@ -295,14 +341,19 @@ class ReportScheduler:
             tz = self.tz
             today = now.astimezone(tz).date()
             state = self.state()
-            if next_attempt(now, tz, self.report_time, state, self._blocked_on) > now:
+            if next_attempt(now, tz, self.report_time, state, self._key) > now:
                 return
+            # Saved before the request: a restart mid-request keeps the spacing and the limit.
             state.attempts = state.attempts_on(today) + 1
             state.attempt_date = today
+            state.not_before = now + RETRY_INTERVAL
+            await self._async_save(state)
             try:
                 await async_post(self.hass, self._webhook, self.payload(now, test=False))
             except DeliveryError as err:
                 self._handle_failure(err, state, now, today)
+            except Exception as err:  # e.g. a report that cannot be composed
+                self._block(state, today, type(err).__name__)
             else:
                 state.sent_date = today
                 state.not_before = None
@@ -312,6 +363,7 @@ class ReportScheduler:
     def _handle_failure(
         self, err: DeliveryError, state: ReportState, now: datetime, today: date
     ) -> None:
+        self._note_rate_limit(err, state, now)
         if err.retryable and state.attempts < MAX_ATTEMPTS:
             wait = max(RETRY_INTERVAL, timedelta(seconds=err.retry_after or 0))
             state.not_before = now + wait
@@ -323,28 +375,53 @@ class ReportScheduler:
                 state.not_before.isoformat(),
             )
             return
-        self._blocked_on = today
+        self._block(state, today, err.code)
+
+    def _block(self, state: ReportState, today: date, code: str) -> None:
+        state.blocked_date = today
+        state.blocked_key = self._key
         _LOGGER.warning(
-            "Discord report for %s failed (%s); no more attempts today",
-            self.entry.entry_id,
-            err.code,
+            "Discord report for %s failed (%s); no more attempts today", self.entry.entry_id, code
         )
+
+    @staticmethod
+    def _note_rate_limit(err: DeliveryError, state: ReportState, now: datetime) -> None:
+        if err.retry_after is not None:
+            state.rate_limited_until = now + timedelta(seconds=err.retry_after)
 
     async def async_send(self, mode: Mode) -> None:
         """Manual send. ``test`` never changes the daily dedupe; ``production`` does on 2xx."""
         async with self.lock:
             now = dt_util.utcnow()
+            state = self.state()
+            if state.rate_limited_until is not None and now < state.rate_limited_until:
+                raise HomeAssistantError(
+                    "Discord rate limit: try again after "
+                    f"{state.rate_limited_until.astimezone(self.tz).isoformat()}"
+                )
             try:
-                await async_post(self.hass, self._webhook, self.payload(now, test=mode == "test"))
+                payload = self.payload(now, test=mode == "test")
+            except Exception as err:  # never leak composition details
+                raise HomeAssistantError(
+                    f"Discord report could not be built ({type(err).__name__})"
+                ) from None
+            try:
+                await async_post(self.hass, self._webhook, payload)
             except DeliveryError as err:
+                if err.retry_after is not None:
+                    self._note_rate_limit(err, state, now)
+                    await self._async_save(state)
                 raise HomeAssistantError(f"Discord report was not delivered ({err.code})") from None
             if mode == "production":
-                state = self.state()
                 state.sent_date = now.astimezone(self.tz).date()
                 state.not_before = None
                 await self._async_save(state)
         if mode == "production" and self._timer is not None:
             self._schedule()
+
+    @property
+    def _key(self) -> str:
+        return webhook_key(self._webhook)
 
     @property
     def _webhook(self) -> str:
