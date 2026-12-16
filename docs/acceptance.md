@@ -51,19 +51,19 @@ A step whose prerequisite is unavailable is recorded NOT RUN, never inferred.
 
 ## Release checklist (v0.1.0)
 
-Prepared by PR 4 of 4; **nothing is published** by agents. The owner releases.
+Prepared by PR 4 of 4. The owner decided on 2026-12-16 to release before F10 and had the agent tag and publish the GitHub Release.
 
 | Item | State |
 | --- | --- |
 | `manifest.json` and `pyproject.toml` version `0.1.0` | Done |
-| `CHANGELOG.md` section `[0.1.0]` | Done (date set when tagging) |
+| `CHANGELOG.md` section `[0.1.0] - 2026-12-16` | Done |
 | `hacs.json` (`name`, `homeassistant` 2026.12.2, `country` UA) | Done |
 | Brand icons in `custom_components/power_outage_forecast/brand/` | Done |
 | `manifest.json` `after_dependencies`: frontend, http, websocket_api | Done; hassfest in GitHub Actions |
-| Jenkins green on the release commit (pytest, ESLint, Playwright, scanners, SonarQube gate) | Owner checks on `main` |
+| Jenkins green on the release commit (pytest, ESLint, Playwright, scanners, SonarQube gate) | Checked on `main` before tagging |
 | HACS and hassfest Actions green | Owner checks on `main` |
 | F10 smoke test | Owner (above) |
-| Tag `v0.1.0` on `main`, GitHub Release with the changelog notes | Owner |
+| Tag `v0.1.0` on `main`, GitHub Release with the changelog notes | Agent, on the owner's instruction (2026-12-16), after Jenkins is green on `main`; F10 follows after the release |
 | Default HACS / Marketplace catalog submission | Not planned; needs a release, description, topics and issues (owner's decision) |
 
 ## Checks of this release preparation

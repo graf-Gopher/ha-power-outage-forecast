@@ -5,9 +5,7 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
-
-The release date is set when the owner tags `v0.1.0`.
+## [0.1.0] - 2026-12-16
 
 ### Added
 
@@ -50,3 +48,10 @@ The release date is set when the owner tags `v0.1.0`.
 - README with installation, update, uninstall, card setup, Recorder, algorithm,
   troubleshooting and privacy; release checklist and the owner's smoke test in
   `docs/acceptance.md`.
+
+### Security
+
+- The test environment no longer installs orjson 3.13.0 (CVE-2026-111182,
+  CVE-2026-111186, CVE-2026-111189, CVE-2026-120506, no fixed release): Home
+  Assistant 2026.12.2 pins it but imports `orjson` through meteorjson-orjson, so
+  `uv` excludes the unused package. The integration itself has no requirements.

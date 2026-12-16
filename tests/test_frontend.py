@@ -65,7 +65,14 @@ async def test_module_registered_once_across_entries_and_reload(
     response = await client.get(MODULE)
     assert response.status == 200
     assert "power-outage-forecast-card" in await response.text()
-    for module in ("forecast-editor.js", "forecast-model.js", "forecast-i18n.js"):
+    for module in (
+        "forecast-dom.js",
+        "forecast-editor.js",
+        "forecast-grid.js",
+        "forecast-i18n.js",
+        "forecast-model.js",
+        "forecast-provider.js",
+    ):
         sub = await client.get(f"/power_outage_forecast_frontend/{module}")
         assert sub.status == 200
         assert "max-age" not in sub.headers.get("Cache-Control", "")
