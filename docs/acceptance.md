@@ -51,7 +51,7 @@ A step whose prerequisite is unavailable is recorded NOT RUN, never inferred.
 
 ## Release checklist (v0.1.0)
 
-Prepared by PR 4 of 4. The owner decided on 2026-12-16 to release before F10 and had the agent tag and publish the GitHub Release.
+Prepared by PR 4 of 4. The owner decided on 2026-12-16 to release before F10: the agent tags `v0.1.0` and publishes the GitHub Release once Jenkins is green on `main`.
 
 | Item | State |
 | --- | --- |
@@ -63,7 +63,7 @@ Prepared by PR 4 of 4. The owner decided on 2026-12-16 to release before F10 and
 | Jenkins green on the release commit (pytest, ESLint, Playwright, scanners, SonarQube gate) | Checked on `main` before tagging |
 | HACS and hassfest Actions green | Owner checks on `main` |
 | F10 smoke test | Owner (above) |
-| Tag `v0.1.0` on `main`, GitHub Release with the changelog notes | Agent, on the owner's instruction (2026-12-16), after Jenkins is green on `main`; F10 follows after the release |
+| Tag `v0.1.0` on `main`, GitHub Release with the changelog notes | Planned: agent, on the owner's instruction (2026-12-16), after Jenkins is green on `main`; F10 follows after the release |
 | Default HACS / Marketplace catalog submission | Not planned; needs a release, description, topics and issues (owner's decision) |
 
 ## Checks of this release preparation
