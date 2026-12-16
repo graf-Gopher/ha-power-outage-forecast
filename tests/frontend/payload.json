@@ -1,0 +1,3376 @@
+{
+ "entry_id": "synthetic_entry",
+ "forecast": {
+  "last_error": null,
+  "last_success": "2027-03-29T06:10:00+00:00",
+  "matrix": {
+   "coverage": {
+    "days_with_data": 42,
+    "first_known": "2027-02-15T22:00:00+00:00",
+    "observed_slots": 1912,
+    "warnings": [],
+    "window_days": 42
+   },
+   "generated_at": "2027-03-29T06:10:00+00:00",
+   "history_end": "2027-03-29T06:00:00+00:00",
+   "history_start": "2027-02-15T22:00:00+00:00",
+   "min_samples": 3,
+   "schema_version": 1,
+   "slots": [
+    [
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 66.66666666666667,
+      "outage_samples": 3,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 66.66666666666667,
+      "outage_samples": 3,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 5,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 5,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 5,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 5,
+      "samples": 5,
+      "weight_sum": 9.0
+     }
+    ],
+    [
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     }
+    ],
+    [
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     }
+    ],
+    [
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     }
+    ],
+    [
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 50.0,
+      "outage_samples": 3,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     }
+    ],
+    [
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "unknown",
+      "frequency_pct": null,
+      "outage_samples": 0,
+      "samples": 0,
+      "weight_sum": 0.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     }
+    ],
+    [
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 5,
+      "weight_sum": 9.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 25.0,
+      "outage_samples": 1,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "variable",
+      "frequency_pct": 25.0,
+      "outage_samples": 1,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "low",
+      "frequency_pct": 0.0,
+      "outage_samples": 0,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     },
+     {
+      "category": "high",
+      "frequency_pct": 100.0,
+      "outage_samples": 6,
+      "samples": 6,
+      "weight_sum": 12.0
+     }
+    ]
+   ],
+   "timezone": "Europe/Kyiv"
+  },
+  "status": "ok"
+ },
+ "grid": {
+  "last_changed": "2027-03-29T05:40:00+00:00",
+  "state": "grid"
+ },
+ "now": "2027-03-29T06:10:00+00:00",
+ "projection": [
+  {
+   "categories": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "variable",
+    "variable",
+    "variable",
+    "variable",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "high",
+    "high",
+    "high",
+    "high"
+   ],
+   "date": "2027-03-29",
+   "ranges": [
+    {
+     "category": "low",
+     "end": 16,
+     "label": "00:00–08:00",
+     "start": 0
+    },
+    {
+     "category": "variable",
+     "end": 20,
+     "label": "08:00–10:00",
+     "start": 16
+    },
+    {
+     "category": "low",
+     "end": 44,
+     "label": "10:00–22:00",
+     "start": 20
+    },
+    {
+     "category": "high",
+     "end": 48,
+     "label": "22:00–24:00",
+     "start": 44
+    }
+   ],
+   "weekday": 0
+  },
+  {
+   "categories": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "variable",
+    "variable",
+    "variable",
+    "variable",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "high",
+    "high",
+    "high",
+    "high"
+   ],
+   "date": "2027-03-30",
+   "ranges": [
+    {
+     "category": "low",
+     "end": 16,
+     "label": "00:00–08:00",
+     "start": 0
+    },
+    {
+     "category": "variable",
+     "end": 20,
+     "label": "08:00–10:00",
+     "start": 16
+    },
+    {
+     "category": "low",
+     "end": 44,
+     "label": "10:00–22:00",
+     "start": 20
+    },
+    {
+     "category": "high",
+     "end": 48,
+     "label": "22:00–24:00",
+     "start": 44
+    }
+   ],
+   "weekday": 1
+  },
+  {
+   "categories": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "variable",
+    "variable",
+    "variable",
+    "variable",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "high",
+    "high",
+    "high",
+    "high"
+   ],
+   "date": "2027-03-31",
+   "ranges": [
+    {
+     "category": "low",
+     "end": 16,
+     "label": "00:00–08:00",
+     "start": 0
+    },
+    {
+     "category": "variable",
+     "end": 20,
+     "label": "08:00–10:00",
+     "start": 16
+    },
+    {
+     "category": "low",
+     "end": 44,
+     "label": "10:00–22:00",
+     "start": 20
+    },
+    {
+     "category": "high",
+     "end": 48,
+     "label": "22:00–24:00",
+     "start": 44
+    }
+   ],
+   "weekday": 2
+  },
+  {
+   "categories": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "variable",
+    "variable",
+    "variable",
+    "variable",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "high",
+    "high",
+    "high",
+    "high"
+   ],
+   "date": "2027-04-01",
+   "ranges": [
+    {
+     "category": "low",
+     "end": 16,
+     "label": "00:00–08:00",
+     "start": 0
+    },
+    {
+     "category": "variable",
+     "end": 20,
+     "label": "08:00–10:00",
+     "start": 16
+    },
+    {
+     "category": "low",
+     "end": 44,
+     "label": "10:00–22:00",
+     "start": 20
+    },
+    {
+     "category": "high",
+     "end": 48,
+     "label": "22:00–24:00",
+     "start": 44
+    }
+   ],
+   "weekday": 3
+  },
+  {
+   "categories": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "variable",
+    "variable",
+    "variable",
+    "variable",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "high",
+    "high",
+    "high",
+    "high"
+   ],
+   "date": "2027-04-02",
+   "ranges": [
+    {
+     "category": "low",
+     "end": 16,
+     "label": "00:00–08:00",
+     "start": 0
+    },
+    {
+     "category": "variable",
+     "end": 20,
+     "label": "08:00–10:00",
+     "start": 16
+    },
+    {
+     "category": "low",
+     "end": 44,
+     "label": "10:00–22:00",
+     "start": 20
+    },
+    {
+     "category": "high",
+     "end": 48,
+     "label": "22:00–24:00",
+     "start": 44
+    }
+   ],
+   "weekday": 4
+  },
+  {
+   "categories": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "high",
+    "high",
+    "high",
+    "high"
+   ],
+   "date": "2027-04-03",
+   "ranges": [
+    {
+     "category": "low",
+     "end": 24,
+     "label": "00:00–12:00",
+     "start": 0
+    },
+    {
+     "category": "unknown",
+     "end": 36,
+     "label": "12:00–18:00",
+     "start": 24
+    },
+    {
+     "category": "low",
+     "end": 44,
+     "label": "18:00–22:00",
+     "start": 36
+    },
+    {
+     "category": "high",
+     "end": 48,
+     "label": "22:00–24:00",
+     "start": 44
+    }
+   ],
+   "weekday": 5
+  },
+  {
+   "categories": [
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "variable",
+    "variable",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "low",
+    "high",
+    "high",
+    "high",
+    "high"
+   ],
+   "date": "2027-04-04",
+   "ranges": [
+    {
+     "category": "low",
+     "end": 28,
+     "label": "00:00–14:00",
+     "start": 0
+    },
+    {
+     "category": "variable",
+     "end": 30,
+     "label": "14:00–15:00",
+     "start": 28
+    },
+    {
+     "category": "low",
+     "end": 44,
+     "label": "15:00–22:00",
+     "start": 30
+    },
+    {
+     "category": "high",
+     "end": 48,
+     "label": "22:00–24:00",
+     "start": 44
+    }
+   ],
+   "weekday": 6
+  }
+ ],
+ "provider": {
+  "address_outage": {
+   "end": "2027-03-29T17:00:00+00:00",
+   "kind": "planned",
+   "start": "2027-03-29T15:00:00+00:00"
+  },
+  "comparison": [
+   {
+    "date": "2027-03-29",
+    "scheduled_off_vs_low": [
+     "18:00–20:00"
+    ],
+    "scheduled_on_vs_high": []
+   },
+   {
+    "date": "2027-03-30",
+    "scheduled_off_vs_low": [],
+    "scheduled_on_vs_high": []
+   }
+  ],
+  "days": [
+   {
+    "date": "2027-03-29",
+    "slots": [
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off"
+    ],
+    "source": "daily"
+   },
+   {
+    "date": "2027-03-30",
+    "slots": [
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off",
+     "possible_off",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off",
+     "scheduled_off"
+    ],
+    "source": "daily"
+   },
+   {
+    "date": "2027-03-31",
+    "slots": [
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "possible_off",
+     "possible_off",
+     "possible_off",
+     "possible_off"
+    ],
+    "source": "weekly"
+   },
+   {
+    "date": "2027-04-01",
+    "slots": [
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "possible_off",
+     "possible_off",
+     "possible_off",
+     "possible_off"
+    ],
+    "source": "weekly"
+   },
+   {
+    "date": "2027-04-02",
+    "slots": [
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "possible_off",
+     "possible_off",
+     "possible_off",
+     "possible_off"
+    ],
+    "source": "weekly"
+   },
+   {
+    "date": "2027-04-03",
+    "slots": [
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "scheduled_on",
+     "possible_off",
+     "possible_off",
+     "possible_off",
+     "possible_off"
+    ],
+    "source": "weekly"
+   },
+   {
+    "date": "2027-04-04",
+    "slots": [
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown",
+     "unknown"
+    ],
+    "source": "none"
+   }
+  ],
+  "error": null,
+  "external_operator": false,
+  "group": "GPV9.9",
+  "last_success": "2027-03-29T06:06:00+00:00",
+  "origin": "dtek",
+  "provider": "dtek_krem",
+  "publication": {
+   "current_outage": false,
+   "daily": true,
+   "schedule": true,
+   "weekly": true
+  },
+  "schedule_hidden": false,
+  "stale": false,
+  "timezone": "Europe/Kyiv"
+ },
+ "title": "Synthetic home",
+ "version": 1
+}

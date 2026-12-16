@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from functools import partial
 from typing import Any
 
 import probatio as vol
@@ -33,6 +34,12 @@ from .const import (
 from .coordinator import ForecastCoordinator, PowerOutageConfigEntry, RuntimeData, entry_settings
 from .hooks import PROVIDER_MODULE, REPORTING_MODULE, async_load_optional
 from .storage import ForecastStore
+from .websocket import (
+    async_close_entry_subscriptions,
+    async_register_commands,
+    async_register_frontend,
+    async_unregister_frontend,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -68,6 +75,7 @@ async def async_setup(hass: HomeAssistant, _config: ConfigType) -> bool:
             )
         await sender(hass, entry, mode)
 
+    async_register_commands(hass)
     hass.services.async_register(DOMAIN, SERVICE_REFRESH, _refresh, schema=REFRESH_SCHEMA)
     hass.services.async_register(
         DOMAIN, SERVICE_SEND_REPORT, _send_report, schema=SEND_REPORT_SCHEMA
@@ -99,6 +107,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: PowerOutageConfigEntry) 
     for unsub in coordinator.async_start():
         entry.async_on_unload(unsub)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
+    await async_register_frontend(hass, entry.entry_id)
+    entry.async_on_unload(partial(async_unregister_frontend, hass, entry.entry_id))
+    # Close card subscriptions before the coordinator and provider listeners go away.
+    entry.async_on_unload(partial(async_close_entry_subscriptions, hass, entry.entry_id))
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 

@@ -1,0 +1,22 @@
+{
+  "name": "ha-power-outage-forecast-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lint and browser tests of the Power Outage Forecast Lovelace card; the card itself needs no build.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint custom_components/power_outage_forecast/frontend tests/frontend",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "monocart-coverage-reports": "3.3.2"
+  }
+}

@@ -1,6 +1,7 @@
 {
   "domain": "power_outage_forecast",
   "name": "Power Outage Forecast",
+  "after_dependencies": ["frontend", "http", "websocket_api"],
   "codeowners": ["@graf-Gopher"],
   "config_flow": true,
   "dependencies": ["recorder"],
