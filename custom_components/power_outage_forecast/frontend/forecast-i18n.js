@@ -179,7 +179,7 @@ export function translator(language) {
   return (key, values = {}) => {
     const template = strings[key] ?? STRINGS.en[key] ?? key;
     if (typeof template !== "string") return template;
-    return template.replace(/\{(\w+)\}/g, (match, name) => (name in values ? String(values[name]) : match));
+    return template.replaceAll(/\{(\w+)\}/g, (match, name) => (name in values ? String(values[name]) : match));
   };
 }
 

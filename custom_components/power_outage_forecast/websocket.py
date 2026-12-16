@@ -300,7 +300,7 @@ def async_register_commands(hass: HomeAssistant) -> None:
 @callback
 def async_close_entry_subscriptions(hass: HomeAssistant, entry_id: str) -> None:
     """Close every subscription of an entry that is unloading."""
-    for subscription in list(hass.data.get(DATA_SUBSCRIPTIONS, {}).pop(entry_id, set())):
+    for subscription in hass.data.get(DATA_SUBSCRIPTIONS, {}).pop(entry_id, set()):
         subscription.close_for_unload()
 
 

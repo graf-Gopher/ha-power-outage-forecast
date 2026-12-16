@@ -254,14 +254,25 @@ class PowerOutageForecastCard extends HTMLElement {
       root.append(h("p", {}, t("no_entry")));
     } else if (this._error && !this._payload) {
       root.append(h("p", { class: "notice bad", role: "alert" }, this._errorText(this._error)));
-    } else if (!this._payload) {
-      root.append(h("p", { class: "muted" }, "…"));
-    } else {
+    } else if (this._payload) {
       this._renderPayload(root);
+    } else {
+      root.append(h("p", { class: "muted" }, "…"));
     }
     const focused = this.shadowRoot.activeElement?.dataset?.key;
     this.shadowRoot.replaceChildren(h("style", {}, STYLE), card);
     if (focused) this.shadowRoot.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+  }
+
+  /** Translated label of a value with a key prefix, e.g. _tr("cat_", "high"). */
+  _tr(prefix, value) {
+    return this._t(prefix + value);
+  }
+
+  /** Source of a provider day, marked stale when the snapshot is. */
+  _sourceText(source, stale) {
+    const text = this._tr("source_", source);
+    return stale ? `${text} · ${this._t("status_stale")}` : text;
   }
 
   _errorText(code) {
@@ -320,8 +331,8 @@ class PowerOutageForecastCard extends HTMLElement {
       h(
         "div",
         { class: "chips" },
-        h("span", { class: statusClass, "data-testid": "forecast-status" }, t(`status_${status}`)),
-        h("span", { class: gridClass, "data-testid": "grid-status" }, `${t("grid_label")}: ${t(`grid_${grid}`)}`),
+        h("span", { class: statusClass, "data-testid": "forecast-status" }, this._tr("status_", status)),
+        h("span", { class: gridClass, "data-testid": "grid-status" }, `${t("grid_label")}: ${this._tr("grid_", grid)}`),
       ),
     );
   }
@@ -367,7 +378,7 @@ class PowerOutageForecastCard extends HTMLElement {
         label: this._rowLabel(row),
         values: row.categories,
         className: (c) => `c-${c}`,
-        cellLabel: (slot) => `${this._rowLabel(row, false)} ${intervalLabel(slot, slot + 1)}: ${t(`cat_${row.categories[slot]}`)}`,
+        cellLabel: (slot) => `${this._rowLabel(row, false)} ${intervalLabel(slot, slot + 1)}: ${this._tr("cat_", row.categories[slot])}`,
         details: (slot) => describe(row, slot),
       })),
       "history-details",
@@ -380,7 +391,7 @@ class PowerOutageForecastCard extends HTMLElement {
     const category = row.categories[slot];
     const value = formatFrequency(cell.frequency_pct, this._language);
     return [
-      h("strong", {}, `${this._rowLabel(row, false)}, ${intervalLabel(slot, slot + 1)}: ${t(`cat_${category}`)}`),
+      h("strong", {}, `${this._rowLabel(row, false)}, ${intervalLabel(slot, slot + 1)}: ${this._tr("cat_", category)}`),
       h("br"),
       value === null ? t("frequency_none") : t("frequency", { value }),
       " · ",
@@ -550,14 +561,15 @@ class PowerOutageForecastCard extends HTMLElement {
     const days = provider.days || [];
     const rows = days.map((day) => ({
       key: day.date,
-      label: `${this._rowLabel({ weekday: weekdayOf(day.date), date: day.date })} · ${t(`source_${day.source}`)}`,
+      label: `${this._rowLabel({ weekday: weekdayOf(day.date), date: day.date })} · ${this._tr("source_", day.source)}`,
       values: day.slots,
       className: (s) => `s-${s}`,
-      cellLabel: (slot) => `${this._date(day.date)} ${intervalLabel(slot, slot + 1)}: ${t(`st_${day.slots[slot]}`)} (${t(`source_${day.source}`)})`,
+      cellLabel: (slot) =>
+        `${this._date(day.date)} ${intervalLabel(slot, slot + 1)}: ${this._tr("st_", day.slots[slot])} (${this._tr("source_", day.source)})`,
       details: (slot) => [
-        h("strong", {}, `${this._date(day.date)}, ${intervalLabel(slot, slot + 1)}: ${t(`st_${day.slots[slot]}`)}`),
+        h("strong", {}, `${this._date(day.date)}, ${intervalLabel(slot, slot + 1)}: ${this._tr("st_", day.slots[slot])}`),
         h("br"),
-        `${t("col_source")}: ${t(`source_${day.source}`)}${provider.stale ? ` · ${t("status_stale")}` : ""}`,
+        `${t("col_source")}: ${this._sourceText(day.source, provider.stale)}`,
       ],
     }));
     if (rows.length) {
@@ -612,20 +624,22 @@ class PowerOutageForecastCard extends HTMLElement {
     const t = this._t;
     const provider = payload.provider;
     const [today, tomorrow] = todayTomorrow(payload.now, provider.timezone);
-    const join = (list) => (list && list.length ? list.join(", ") : t("none"));
+    const join = (list) => (list?.length ? list.join(", ") : t("none"));
     const block = (isoDate, label) => {
       const day = providerDay(payload, isoDate);
       const projection = projectionDay(payload, isoDate);
       const mismatch = (provider.comparison || []).find((item) => item.date === isoDate);
       const items = [
-        [t("col_source"), day ? `${t(`source_${day.source}`)}${provider.stale ? ` · ${t("status_stale")}` : ""}` : t("source_none")],
+        [t("col_source"), day ? this._sourceText(day.source, provider.stale) : t("source_none")],
         [t("compare_schedule"), join(day && intervalsOf(day.slots, ["scheduled_off"]))],
         [t("compare_possible"), join(day && intervalsOf(day.slots, ["possible_off"]))],
         [t("compare_history"), join(projection && intervalsOf(projection.categories, ["high"]))],
       ];
       if (mismatch) {
-        items.push([t("compare_off_vs_low"), join(mismatch.scheduled_off_vs_low)]);
-        items.push([t("compare_on_vs_high"), join(mismatch.scheduled_on_vs_high)]);
+        items.push(
+          [t("compare_off_vs_low"), join(mismatch.scheduled_off_vs_low)],
+          [t("compare_on_vs_high"), join(mismatch.scheduled_on_vs_high)],
+        );
       }
       return h(
         "section",
@@ -663,9 +677,9 @@ class PowerOutageForecastCard extends HTMLElement {
 
 if (!customElements.get(CARD_TAG)) {
   customElements.define(CARD_TAG, PowerOutageForecastCard);
-  window.customCards = window.customCards || [];
+  globalThis.customCards = globalThis.customCards || [];
   const t = translator(languageOf({ language: document.documentElement.lang }));
-  window.customCards.push({
+  globalThis.customCards.push({
     type: CARD_TAG,
     name: t("card_name"),
     description: t("card_description"),
