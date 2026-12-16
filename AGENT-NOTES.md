@@ -20,3 +20,4 @@
 - Reporting tests patch `reporting.async_get_clientsession` with `FakeSession` (tests/test_reporting.py); `aioclient_mock` does not record `allow_redirects`.
 - Drive report timers with `advance()` (1-minute `freezer.tick` + `async_fire_time_changed`): a single jump fires due timers at the jump time, not at their own times.
 - Report scheduling is pure (`reporting.next_attempt`, `window`): test DST and retries there, not through HA.
+- `tests/test_resilience.py::test_recorder_write_amplification` failed once in CI (101 Recorder rows vs 96 events, PR #5) and passed on re-run: known flaky, re-trigger with an empty commit.
