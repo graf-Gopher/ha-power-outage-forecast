@@ -14,6 +14,10 @@ All notable changes are documented here. The format follows
 - Sensors for freshness, current risk, next interval, expected duration, provider
   status and accuracy placeholder; expected-outage binary sensor.
 - `refresh` and `send_report` actions scoped to a config entry.
+- Discord reports: one localized daily report per entry (default 07:05), restart
+  catch-up, retries every 15 minutes until 12:00 with 429 `retry_after`, at most
+  20 attempts per day, no retry on 3xx/4xx, `test` and `production` modes, and
+  payloads kept within every Discord limit. See `docs/discord.md`.
 - Diagnostics without secrets, English and Ukrainian translations, brand icons.
 - CI: Jenkins as the required check (gitleaks, pre-commit with ruff and mypy, pytest
   with coverage, semgrep, trivy, osv-scanner, SonarQube quality gate); GitHub Actions

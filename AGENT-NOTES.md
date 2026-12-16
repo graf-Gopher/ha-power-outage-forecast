@@ -17,3 +17,6 @@
 - Provider tests use a fake `dtek_krem_outages.get_schedule` action (`tests/test_provider_runtime.py`) and `tests/fixtures/dtek_get_schedule.json` (synthetic address); never call the real provider.
 - HA test tasks start eagerly: to test coalescing or concurrency, make the fake action await an `asyncio.Event`. Do not test a real `asyncio.timeout` under `freezer` (it never fires); raise `TimeoutError` from the fake instead.
 - `entry.runtime_data` is gone after unload: keep references you need for assertions before unloading.
+- Reporting tests patch `reporting.async_get_clientsession` with `FakeSession` (tests/test_reporting.py); `aioclient_mock` does not record `allow_redirects`.
+- Drive report timers with `advance()` (1-minute `freezer.tick` + `async_fire_time_changed`): a single jump fires due timers at the jump time, not at their own times.
+- Report scheduling is pure (`reporting.next_attempt`, `window`): test DST and retries there, not through HA.
