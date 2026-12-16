@@ -19,6 +19,10 @@ dev = [
 
 [tool.uv]
 package = false
+# Home Assistant 2026.12.2 pins orjson 3.13.0 (unpatched CVE-2026-111182/-111186/-111189/-120506) but imports it
+# through meteorjson-orjson, which maps `import orjson` to meteorjson. Leave the unused orjson package out of the
+# lock entirely; drop this once Home Assistant no longer requires orjson.
+exclude-dependencies = ["orjson"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -28,3 +28,5 @@
 - Frontend tests in pytest: `hass_frontend` is not installed, so tests stand in a `UrlManager` for `DATA_EXTRA_MODULE_URL` and set up `http` explicitly (`tests/test_frontend.py`).
 - WebSocket tests with `freezer`: connect `hass_ws_client` before moving the clock (the token expires). A socket closed during auth leaves aiohttp's heartbeat timer: `expected_lingering_timers`.
 - The `eslint` pre-commit hook is skipped in `ci/build.sh` (no Node in the Python image); Jenkins' Frontend stage runs ESLint.
+- SonarQube profile "Sonar way + size" limits every file to 500 lines (S104), JavaScript too: the card is split into `forecast-{card,dom,grid,provider,editor,i18n,model}.js`; keep each under 500. A PR analysis may not report S104; main does.
+- `pyproject.toml` `[tool.uv] exclude-dependencies = ["orjson"]`: HA 2026.12.2 pins an orjson with unpatched CVEs but imports it via meteorjson-orjson (`import orjson` → meteorjson). Remove the exclusion once HA drops orjson.
