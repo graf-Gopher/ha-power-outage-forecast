@@ -138,7 +138,7 @@ async def async_fetch_entry(hass: HomeAssistant, provider_entry_id: str) -> Mapp
                 blocking=True,
                 return_response=True,
             )
-    except (TimeoutError, HomeAssistantError, OSError) as err:
+    except (HomeAssistantError, OSError) as err:  # OSError includes TimeoutError
         raise ProviderError(_call_error(err)) from err
     except Exception as err:  # any provider failure; its text may hold the address
         raise ProviderError("provider_error") from err
@@ -453,7 +453,8 @@ class DtekKremProvider:
             self._unsubs.pop()()
 
 
-async def async_setup_provider(
+# The core awaits this hook (T-01 contract), so it stays a coroutine.
+async def async_setup_provider(  # NOSONAR
     hass: HomeAssistant, entry: PowerOutageConfigEntry, runtime: RuntimeData
 ) -> Callable[[], None]:
     """Hook called by the core: start the adapter, return its unload callback."""
