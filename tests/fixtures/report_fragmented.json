@@ -1,0 +1,14 @@
+{
+  "_comment": "Synthetic provider schedule for report tests: 0 off, ? possible, 1 on.",
+  "group": "GPV9.9",
+  "days": {
+    "today": {
+      "source": "daily",
+      "slots": "010101010101010101010101010101010101010101010101"
+    },
+    "tomorrow": {
+      "source": "weekly",
+      "slots": "?11?11?11?11?11?11?11?11?11?11?11?11?11?11?11?11"
+    }
+  }
+}
