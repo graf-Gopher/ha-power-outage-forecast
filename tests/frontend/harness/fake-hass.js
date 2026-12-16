@@ -31,6 +31,7 @@ function variantPayload(name) {
 
 const harness = {
   subscriptions: 0,
+  failNext: 0,
   unsubscribed: 0,
   messages: [],
   callback: null,
@@ -49,7 +50,10 @@ const hass = {
     subscribeMessage(callback, message) {
       harness.subscriptions += 1;
       harness.messages.push(message);
-      if (variant === "error") return Promise.reject({ code: "not_loaded", message: "not loaded" });
+      if (variant === "error" || harness.failNext > 0) {
+        harness.failNext = Math.max(0, harness.failNext - 1);
+        return Promise.reject({ code: "not_loaded", message: "not loaded" });
+      }
       harness.callback = callback;
       queueMicrotask(() => callback({ kind: "update", data: variantPayload(variant) }));
       return Promise.resolve(() => {

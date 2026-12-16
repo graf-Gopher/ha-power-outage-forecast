@@ -200,8 +200,14 @@ class PowerOutageForecastCard extends HTMLElement {
       this._unsub = unsub;
       this._error = null;
     } catch (err) {
+      if (generation !== this._generation) return;
       this._error = err?.code || "unknown_error";
-      this._retryAt = Date.now() + RETRY_MS;
+      // Retry on a timer too: a quiet dashboard may get no new hass object for a long time.
+      // After an unload the entry is usually back within seconds, so ask again sooner.
+      const delay = this._notice === "unloaded" ? RESUBSCRIBE_MS : RETRY_MS;
+      this._retryAt = Date.now() + delay;
+      clearTimeout(this._timer);
+      this._timer = setTimeout(() => this._subscribe(), delay);
     } finally {
       this._subscribing = false;
       this._render();
@@ -272,6 +278,7 @@ class PowerOutageForecastCard extends HTMLElement {
     const matrix = forecast.matrix;
     root.append(this._header(payload));
     if (this._notice) root.append(h("p", { class: "notice", role: "status" }, t(this._notice)));
+    if (this._error) root.append(h("p", { class: "notice bad", role: "status" }, this._errorText(this._error)));
     root.append(h("p", { class: "muted" }, t("grid_note")));
 
     root.append(h("h3", {}, t("history_heading")));
@@ -326,6 +333,7 @@ class PowerOutageForecastCard extends HTMLElement {
         "button",
         {
           type: "button",
+          "data-key": `toggle:${view}`,
           "aria-pressed": String(this._view === view),
           onclick: () => {
             this._view = view;

@@ -63,7 +63,7 @@ pipeline {
       steps {
         sh 'rm -rf coverage test-results'
         sh '''
-          docker run --rm --ipc=host -v "$PWD:/src" -w /src -e CI=true -e HOME=/tmp -e OWNER="$(id -u):$(id -g)" \
+          docker run --rm --shm-size=1g -v "$PWD:/src" -w /src -e CI=true -e HOME=/tmp -e OWNER="$(id -u):$(id -g)" \
             "$PLAYWRIGHT_IMAGE" sh ci/frontend.sh
         '''
       }

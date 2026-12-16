@@ -10,8 +10,20 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "applic
 // Only the card and the harness are served.
 const ALLOWED = ["custom_components/power_outage_forecast/frontend/", "tests/frontend/harness/", "tests/frontend/payload.json"];
 
+function requestPath(url) {
+  try {
+    return normalize(decodeURIComponent(new URL(url, "http://localhost").pathname)).replace(/^[/\\]+/, "");
+  } catch {
+    return null; // malformed escape
+  }
+}
+
 createServer((request, response) => {
-  const path = normalize(decodeURIComponent(new URL(request.url, "http://localhost").pathname)).replace(/^[/\\]+/, "");
+  const path = requestPath(request.url);
+  if (path === null) {
+    response.writeHead(400).end();
+    return;
+  }
   const file = join(ROOT, path);
   const allowed = ALLOWED.some((prefix) => path.split(sep).join("/").startsWith(prefix));
   if (!["GET", "HEAD"].includes(request.method) || !allowed || !file.startsWith(ROOT + sep)) {

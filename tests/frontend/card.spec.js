@@ -200,6 +200,40 @@ test("updates in place, resubscribes after unload and unsubscribes on removal", 
   await expect.poll(() => page.evaluate(() => window.harness.unsubscribed)).toBe(1);
 });
 
+test("keeps retrying when the entry comes back after a slow reload", async ({ page }) => {
+  await page.clock.install();
+  await openCard(page);
+  await expect(page.getByTestId("forecast-status")).toHaveText("Up to date");
+  await page.evaluate(() => {
+    window.harness.failNext = 2; // the entry is still loading for the first two attempts
+    window.harness.emit({ kind: "unloaded" });
+  });
+  await page.clock.runFor(5500);
+  await expect.poll(() => page.evaluate(() => window.harness.subscriptions)).toBe(2);
+  await expect(page.getByText("The selected entry is not loaded.")).toBeVisible();
+  await page.clock.runFor(5500);
+  await expect.poll(() => page.evaluate(() => window.harness.subscriptions)).toBe(3);
+  await page.clock.runFor(5500);
+  await expect.poll(() => page.evaluate(() => window.harness.subscriptions)).toBe(4);
+  await expect(page.getByText("The selected entry is not loaded.")).toHaveCount(0);
+  await expect(page.getByText(/reconnecting/)).toHaveCount(0);
+});
+
+test("view toggle and updates keep keyboard focus", async ({ page }) => {
+  await openCard(page);
+  const dates = page.getByRole("button", { name: "Next 7 days" });
+  await dates.focus();
+  await page.keyboard.press("Enter");
+  await expect(dates).toHaveAttribute("aria-pressed", "true");
+  await expect(dates).toBeFocused();
+  await page.evaluate(() => window.harness.emit({ kind: "update", data: window.harness.payload("full") }));
+  await expect(dates).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Space");
+  await expect(page.getByRole("button", { name: "Typical week" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Typical week" })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("Ukrainian labels", async ({ page }) => {
   await openCard(page, "lang=uk");
   await expect(page.getByRole("button", { name: "Типовий тиждень" })).toBeVisible();

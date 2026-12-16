@@ -21,7 +21,7 @@
 - Drive report timers with `advance()` (1-minute `freezer.tick` + `async_fire_time_changed`): a single jump fires due timers at the jump time, not at their own times.
 - Report scheduling is pure (`reporting.next_attempt`, `window`): test DST and retries there, not through HA.
 - `tests/test_resilience.py::test_recorder_write_amplification` failed once in CI (101 Recorder rows vs 96 events, PR #5) and passed on re-run: known flaky, re-trigger with an empty commit.
-- Card tooling: `npm ci`; lint `npx eslint custom_components/power_outage_forecast/frontend tests/frontend`. Playwright needs Chromium system libraries; run it as Jenkins does: `docker run --rm --ipc=host -v "$PWD:/src" -w /src -e CI=true -e HOME=/tmp -e OWNER="$(id -u):$(id -g)" <PLAYWRIGHT_IMAGE from Jenkinsfile> sh ci/frontend.sh` (works from a worktree: no git inside).
+- Card tooling: `npm ci`; lint `npx eslint custom_components/power_outage_forecast/frontend tests/frontend`. Playwright needs Chromium system libraries; run it as Jenkins does: `docker run --rm --shm-size=1g -v "$PWD:/src" -w /src -e CI=true -e HOME=/tmp -e OWNER="$(id -u):$(id -g)" <PLAYWRIGHT_IMAGE from Jenkinsfile> sh ci/frontend.sh` (works from a worktree: no git inside).
 - `@playwright/test` in `package-lock.json` and `PLAYWRIGHT_IMAGE` in the Jenkinsfile change together (Renovate group `playwright`; the image is found only if the shared preset's regex manager matches it: check both).
 - `tests/frontend/payload.json` is generated: `UPDATE_FRONTEND_PAYLOAD=1 uv run pytest tests/test_frontend_contract.py` after any payload change in `websocket.py`.
 - Screenshots `docs/images/forecast-*.png` come from `card.spec.js` (`test-results/screenshots/`); copy them after a visible card change.
