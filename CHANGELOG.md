@@ -15,4 +15,6 @@ All notable changes are documented here. The format follows
   status and accuracy placeholder; expected-outage binary sensor.
 - `refresh` and `send_report` actions scoped to a config entry.
 - Diagnostics without secrets, English and Ukrainian translations, brand icons.
-- CI: ruff, mypy, pytest with coverage, gitleaks, HACS validation, hassfest.
+- CI: Jenkins as the required check (gitleaks, pre-commit with ruff and mypy, pytest
+  with coverage, semgrep, trivy, osv-scanner, SonarQube quality gate); GitHub Actions
+  runs HACS validation and hassfest. Renovate replaces Dependabot.
