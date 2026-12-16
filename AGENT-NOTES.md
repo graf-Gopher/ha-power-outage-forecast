@@ -14,3 +14,6 @@
 - CI: Jenkins runs `ci/build.sh` in `python:3.14.11-bookworm` with uv `UV_VERSION` (Jenkinsfile); keep both in step with `.python-version` and this file. Local run: `docker run --rm -v "$PWD:/src" -w /src -e HOME=/tmp -e UV_VERSION=0.13.16 -e OWNER="$(id -u):$(id -g)" python:3.14.11-bookworm sh ci/build.sh` (from a normal clone: a worktree's `.git` points outside the mount).
 - `tests/fixtures/` is `-text` in `.gitattributes` and excluded from `mixed-line-ending`: the CSV keeps CRLF.
 - Coverage uses `relative_files = true` so SonarQube resolves `coverage.xml` made inside the container.
+- Provider tests use a fake `dtek_krem_outages.get_schedule` action (`tests/test_provider_runtime.py`) and `tests/fixtures/dtek_get_schedule.json` (synthetic address); never call the real provider.
+- HA test tasks start eagerly: to test coalescing or concurrency, make the fake action await an `asyncio.Event`. Do not test a real `asyncio.timeout` under `freezer` (it never fires); raise `TimeoutError` from the fake instead.
+- `entry.runtime_data` is gone after unload: keep references you need for assertions before unloading.
