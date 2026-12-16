@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterator
+from pathlib import Path
 from unittest.mock import Mock
 
 import pytest
@@ -18,7 +20,11 @@ from .conftest import make_entry
 
 pytestmark = pytest.mark.usefixtures("recorder_mock", "mock_fetch")
 
-MODULE = "/power_outage_forecast_frontend/forecast-card.js?v=0.1.0"
+_MANIFEST = Path(__file__).parents[1] / "custom_components/power_outage_forecast/manifest.json"
+MODULE = (
+    "/power_outage_forecast_frontend/forecast-card.js?v="
+    + json.loads(_MANIFEST.read_text(encoding="utf-8"))["version"]
+)
 
 
 @pytest.fixture

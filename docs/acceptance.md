@@ -66,6 +66,19 @@ Prepared by PR 4 of 4. The owner decided on 2026-12-16 to release before F10: th
 | Tag `v0.1.0` on `main`, GitHub Release with the changelog notes | Planned: agent, on the owner's instruction (2026-12-16), after Jenkins is green on `main`; F10 follows after the release |
 | Default HACS / Marketplace catalog submission | Not planned; needs a release, description, topics and issues (owner's decision) |
 
+## v0.1.1: temporary Home Assistant 2026.12.0 support
+
+| Item | State |
+| --- | --- |
+| Whole test suite on Home Assistant 2026.12.0 (`ci/compat.sh`, Jenkins stage *HA 2026.12.0*) | PASS (mock HA; 243 tests, the same as on 2026.12.2) |
+| `hacs.json` minimum 2026.12.0; README and `docs/core.md` mark it temporary, 2026.12.2 recommended | Done |
+| `manifest.json`, `pyproject.toml` version `0.1.1`; CHANGELOG `[0.1.1]` | Done |
+| Tag `v0.1.1` and GitHub Release | Planned: agent, on the owner's instruction, after Jenkins is green on `main` |
+| F10 on the owner's 2026.12.0 installation | NOT RUN (owner) |
+
+Support for 2026.12.0 ends when the owner's installation is upgraded: a later
+release removes the lane and raises the minimum back to 2026.12.2.
+
 ## Checks of this release preparation
 
 Commands (see `AGENT-NOTES.md`):

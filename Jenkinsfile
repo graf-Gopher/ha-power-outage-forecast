@@ -1,5 +1,6 @@
 // The required check of this repository. Runs on every push and PR on dev-order's agent: a secret scan over the full
 // history, the pre-commit hooks (ruff, mypy and the file checks), pytest with coverage in a pinned Python container,
+// the same tests on Home Assistant 2026.12.0 (temporary, ci/compat.sh),
 // ESLint and the Playwright tests of the Lovelace card in a pinned Playwright container, the code scanners, then SonarQube's analysis, whose quality gate decides the build (UNSTABLE while SonarQube is
 // down). A failed build's console goes to VictoriaLogs (consoleLogs of the `ci` library of graf-Gopher/dev-automation).
 // GitHub Actions runs only the HACS and hassfest validations.
@@ -54,6 +55,21 @@ pipeline {
       post {
         always {
           junit testResults: 'reports/junit.xml', allowEmptyResults: false
+        }
+      }
+    }
+    // TEMPORARY (owner decision 2026-12-16): the full test suite on Home Assistant 2026.12.0, kept only while the
+    // owner still runs 2026.12.0; see ci/compat.sh for how to remove it. No coverage: SonarQube uses the 2026.12.2 run.
+    stage('HA 2026.12.0') {
+      steps {
+        sh '''
+          docker run --rm -v "$PWD:/src" -w /src -e CI=true -e HOME=/tmp -e UV_VERSION -e OWNER="$(id -u):$(id -g)" \
+            "$PYTHON_IMAGE" sh ci/compat.sh
+        '''
+      }
+      post {
+        always {
+          junit testResults: 'reports/junit-ha-2026.12.0.xml', allowEmptyResults: false
         }
       }
     }
