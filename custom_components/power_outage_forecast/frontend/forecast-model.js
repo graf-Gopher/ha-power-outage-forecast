@@ -90,12 +90,25 @@ export function todayFigures(payload) {
   };
 }
 
-/** Provider days in the order of the history rows: Monday..Sunday for the week view, by date otherwise. */
-export function orderedProviderDays(days, view) {
-  const list = [...(days || [])];
-  if (view === "week") list.sort((a, b) => weekdayOf(a.date) - weekdayOf(b.date) || a.date.localeCompare(b.date));
-  else list.sort((a, b) => a.date.localeCompare(b.date));
-  return list;
+/**
+ * Provider rows aligned one-to-one with the history rows, so a row always means the same day in both maps.
+ * Week view: Monday..Sunday, each the provider day of that weekday. Dates view: the history's dates (or the
+ * provider's own dates when there is no history). A day the provider does not cover is a "none" placeholder.
+ */
+export function alignedProviderDays(days, view, historyDates) {
+  const list = [...(days || [])].sort((a, b) => a.date.localeCompare(b.date));
+  const empty = (date, weekday) => ({ date, weekday, source: "none", slots: new Array(SLOTS).fill("unknown"), placeholder: true });
+  if (view === "week") {
+    return [0, 1, 2, 3, 4, 5, 6].map((weekday) => {
+      const day = list.find((item) => weekdayOf(item.date) === weekday);
+      return day ? { ...day, weekday } : empty(null, weekday);
+    });
+  }
+  const dates = historyDates?.length ? historyDates : list.map((day) => day.date);
+  return dates.map((date) => {
+    const day = list.find((item) => item.date === date);
+    return day ? { ...day, weekday: weekdayOf(date) } : empty(date, weekdayOf(date));
+  });
 }
 
 /** Coverage is low when fewer days than the window, or warnings were raised. */

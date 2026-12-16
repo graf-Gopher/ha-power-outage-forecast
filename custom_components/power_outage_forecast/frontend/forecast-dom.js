@@ -95,18 +95,19 @@ export const STYLE = `
   .toggle { display: inline-flex; margin: 4px 0 12px; border: 1px solid var(--pof-divider); border-radius: 18px; overflow: hidden; }
   .toggle button { font: inherit; font-size: 15px; color: inherit; background: none; border: 0; padding: 8px 16px; min-height: 40px; cursor: pointer;
     transition: background-color .2s ease, color .2s ease; }
-  .toggle button[aria-pressed="true"] { background: var(--primary-color, #03a9f4); color: var(--text-primary-color, #fff); }
-  button:focus-visible, [role="gridcell"]:focus-visible { outline: 3px solid var(--primary-color, #03a9f4); outline-offset: 1px; }
+  .toggle button[aria-pressed="true"] { background: var(--primary-text-color, #212121); color: var(--ha-card-background, var(--card-background-color, #fff));
+    font-weight: 600; }
+  button:focus-visible, [role="gridcell"]:focus-visible { outline: 3px solid var(--primary-text-color, #212121); outline-offset: 2px; }
   .scroll { overflow-x: auto; padding: 2px; }
   [role="grid"] { display: grid; grid-template-columns: max-content repeat(${SLOTS}, minmax(var(--pof-cell), 1fr)); gap: var(--pof-gap);
     align-items: stretch; min-width: calc(${SLOTS} * (var(--pof-cell) + var(--pof-gap)) + 6em); }
   [role="row"] { display: contents; }
-  [role="rowheader"] { position: sticky; left: 0; z-index: 3; padding: 0 8px 0 0; font-size: 14px; white-space: nowrap;
+  [role="rowheader"] { position: sticky; left: 0; z-index: 3; padding: 0 8px 0 0; min-width: 5.5em; box-sizing: border-box; font-size: 14px; white-space: nowrap;
     background: var(--ha-card-background, var(--card-background-color, #fff)); display: flex; align-items: center;
     box-shadow: -4px 0 0 var(--ha-card-background, var(--card-background-color, #fff)); }
   [role="columnheader"].corner { position: sticky; left: 0; z-index: 3; background: var(--ha-card-background, var(--card-background-color, #fff));
     box-shadow: -4px 0 0 var(--ha-card-background, var(--card-background-color, #fff)); }
-  [role="rowheader"].today { font-weight: 600; color: var(--primary-color, #03a9f4); }
+  [role="rowheader"].today { font-weight: 700; text-decoration: underline 2px; text-underline-offset: 3px; }
   [role="columnheader"] { position: relative; min-width: 0; height: 1.4em; font-size: 14px; color: var(--secondary-text-color, #5f5f5f); }
   [role="columnheader"] span { position: absolute; left: 0; white-space: nowrap; }
   [role="gridcell"] { min-height: var(--pof-cell); cursor: pointer; border-radius: 3px; transition: transform .15s ease, background-color .3s ease; }

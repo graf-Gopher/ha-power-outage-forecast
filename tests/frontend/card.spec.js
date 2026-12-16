@@ -139,8 +139,86 @@ test("provider rows follow the history order in both views", async ({ page }) =>
   const headers = provider(page).locator('[role="rowheader"]');
   await expect(headers).toHaveText(["Mon 05/04", "Tue 06/04", "Wed 31/03", "Thu 01/04", "Fri 02/04", "Sat 03/04", "Sun 04/04"]);
   await page.getByRole("button", { name: "Next 7 days" }).click();
-  await expect(headers.first()).toHaveText("Wed 31/03");
-  await expect(headers.last()).toHaveText("Tue 06/04");
+  // Dates view: the history's dates; days the provider does not cover are marked, not shifted.
+  await expect(headers).toHaveText(["Mon 29/03", "Tue 30/03", "Wed 31/03", "Thu 01/04", "Fri 02/04", "Sat 03/04", "Sun 04/04"]);
+  await expect(history(page).locator('[role="rowheader"]').first()).toHaveText("Mon 29/03");
+  await expect(provider(page).locator('[data-key="provider:2027-03-29:0"]')).toHaveAttribute("aria-label", /Unknown · no schedule/);
+  await expect(provider(page).locator('[data-key="provider:2027-03-31:0"]')).toHaveAttribute("aria-label", /daily/);
+});
+
+test("Today figures follow the payload: time zones, midnight, unknown and missing days", async ({ page }) => {
+  await openCard(page);
+  // Sends the synthetic payload after `mutate(payload)`; Playwright serialises the function's source.
+  const emit = (mutate) =>
+    page.evaluate(`(() => {
+      const payload = window.harness.payload("full");
+      (${mutate})(payload);
+      window.harness.emit({ kind: "update", data: payload });
+    })()`);
+  const risk = page.getByTestId("risk-now");
+  const hours = page.getByTestId("expected-today");
+
+  await emit((payload) => {
+    payload.now = "2027-03-29T20:40:00+00:00";
+  }); // 23:40 Kyiv: last slot of the day
+  await expect(risk).toContainText("High");
+  await expect(risk).toContainText("23:30–24:00");
+  await expect(history(page).locator('[aria-current="time"]')).toHaveAttribute("data-key", "history:w0:47");
+
+  // History in New York (23:10 on Monday), provider in Kyiv (06:10 on Tuesday): each map marks its own now.
+  await emit((payload) => {
+    payload.now = "2027-03-30T03:10:00+00:00";
+    payload.forecast.matrix.timezone = "America/New_York";
+  });
+  await expect(risk).toContainText("23:00–23:30");
+  await expect(history(page).locator('[aria-current="time"]')).toHaveAttribute("data-key", "history:w0:46");
+  await expect(provider(page).locator('[aria-current="time"]')).toHaveAttribute("data-key", "provider:2027-03-30:12");
+
+  await emit((payload) => {
+    payload.projection[0].categories.fill("unknown", 0, 8);
+  });
+  await expect(hours).toContainText("2 h");
+  await expect(hours).toContainText("4 h without data");
+
+  await emit((payload) => {
+    payload.projection[0].categories.fill("unknown");
+  });
+  await expect(risk).toContainText("Unknown");
+  await expect(hours).toContainText("Unknown");
+
+  await emit((payload) => {
+    payload.now = "2027-04-20T08:00:00+00:00";
+  });
+  await expect(page.getByTestId("today")).toContainText("No forecast for today yet.");
+});
+
+test("local slot handles both DST changes in Kyiv", async ({ page }) => {
+  await openCard(page);
+  const slots = await page.evaluate(async () => {
+    const { localSlot } = await import("/custom_components/power_outage_forecast/frontend/forecast-model.js");
+    return ["2027-03-28T00:30:00Z", "2027-03-28T01:30:00Z", "2027-10-31T00:30:00Z", "2027-10-31T01:30:00Z"].map((t) => localSlot(t, "Europe/Kyiv"));
+  });
+  expect(slots).toEqual([
+    { date: "2027-03-28", slot: 5 }, // 02:30 EET
+    { date: "2027-03-28", slot: 9 }, // 04:30 EEST: 03:00–04:00 does not exist
+    { date: "2027-10-31", slot: 7 }, // 03:30 EEST
+    { date: "2027-10-31", slot: 7 }, // 03:30 EET again
+  ]);
+});
+
+test("controls keep readable contrast in the light theme", async ({ page }) => {
+  await openCard(page, "theme=light");
+  const ratio = await page.getByRole("button", { name: "Typical week" }).evaluate((el) => {
+    const rgb = (c) => c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+    const lum = ([r, g, b]) => {
+      const f = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    const style = getComputedStyle(el);
+    const [a, b] = [lum(rgb(style.color)), lum(rgb(style.backgroundColor))].sort((x, y) => y - x);
+    return (a + 0.05) / (b + 0.05);
+  });
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
 });
 
 test("reduced motion stops the pulse", async ({ page }) => {

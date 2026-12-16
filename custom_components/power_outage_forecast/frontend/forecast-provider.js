@@ -2,7 +2,7 @@
 
 import { h, icon } from "./forecast-dom.js";
 import { grid, legend } from "./forecast-grid.js";
-import { PROVIDER_STATUSES, intervalLabel, localSlot, orderedProviderDays, weekdayOf } from "./forecast-model.js";
+import { PROVIDER_STATUSES, alignedProviderDays, historyRows, intervalLabel, localSlot } from "./forecast-model.js";
 
 /** Current date and slot in the provider's time zone, or null. */
 function nowIn(payload, timeZone) {
@@ -44,11 +44,13 @@ export function providerSection(card, payload) {
 
   const now = nowIn(payload, tz);
   const describe = (day, slot) =>
-    `${card._rowLabel({ weekday: weekdayOf(day.date), date: day.date }, false)}, ${intervalLabel(slot, slot + 1)}: ` +
-    `${card._tr("st_", day.slots[slot])} · ${card._sourceText(day.source, provider.stale)}`;
-  const rows = orderedProviderDays(provider.days, card._view).map((day) => ({
-    key: day.date,
-    label: card._rowLabel({ weekday: weekdayOf(day.date), date: day.date }),
+    `${card._rowLabel(day, false)}, ${intervalLabel(slot, slot + 1)}: ` +
+    `${card._tr("st_", day.slots[slot])} · ${card._sourceText(day.source, provider.stale && !day.placeholder)}`;
+  const historyDates = historyRows(payload, "dates").map((row) => row.date);
+  const days = provider.days?.length ? alignedProviderDays(provider.days, card._view, historyDates) : [];
+  const rows = days.map((day) => ({
+    key: day.date || `w${day.weekday}`,
+    label: card._rowLabel(day),
     values: day.slots,
     today: now?.date === day.date,
     now: now?.date === day.date ? now.slot : null,
